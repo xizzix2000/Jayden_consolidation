@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도로공사 연약지반 압밀침하 및 PBD 설계 계산시트</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter 및 Noto Sans KR 폰트 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 수식 표현을 위한 MathJax 설정 -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* 인쇄 시 불필요한 버튼 숨김 및 레이아웃 최적화 */
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #ffffff !important; color: #000000 !important; font-size: 11pt; }
+            header { position: static !important; background-color: #ffffff !important; color: #000000 !important; border-bottom: 2px solid #1e293b !important; box-shadow: none !important; }
+            header h1 { color: #0f172a !important; }
+            header span { color: #334155 !important; }
+            .print-shadow-none { box-shadow: none !important; border: 1px solid #94a3b8 !important; break-inside: avoid; }
+            main { max-width: 100% !important; padding: 0 !important; }
+            .lg\:grid-cols-12 { display: block !important; }
+            .lg\:col-span-5, .lg\:col-span-7 { width: 100% !important; margin-bottom: 16px !important; }
+            input, select { border: none !important; background: transparent !important; padding: 0 !important; font-weight: 700 !important; }
+            @page { size: A4 portrait; margin: 12mm; }
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- 상단 엔지니어링 헤더 -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-600 text-white rounded-full">KDS 11 30 00 / EX 기준</span>
+                    <span class="text-xs text-slate-400">연약지반 설계 실무 계산시트 v2.2</span>
+                </div>
+                <h1 class="text-lg sm:text-xl font-bold mt-1 tracking-tight text-slate-50">
+                    도로 성토부 다층연약지반 압밀침하 산정 및 PBD 연직배수 최적 설계
+                </h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+                <button onclick="resetToDefault()" class="px-3 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition">
+                    표준 예제 초기화
+                </button>
+                <button onclick="copySummaryToClipboard()" class="px-3 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition">
+                    계산 요약 복사
+                </button>
+                <button onclick="openPrintReportModal()" class="px-3.5 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded-lg shadow-sm transition flex items-center gap-1.5">
+                    <span>보고서 인쇄 / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 인쇄용 A4 정식 설계 계산서 미리보기 모달 (iFrame 샌드박스 우회 지원) -->
+    <div id="printReportModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl border border-slate-300 overflow-hidden">
+            <!-- 모달 상단 컨트롤 바 -->
+            <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap justify-between items-center gap-2 no-print">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold">설계 계산서 인쇄 미리보기 (A4 규격)</span>
+                    <span class="text-xs text-slate-300 hidden sm:inline">| 브라우저 인쇄 또는 보고서 파일 저장 가능</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="executeDirectPrint()" class="px-3.5 py-1.5 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition">
+                        인쇄 실행 (Ctrl+P)
+                    </button>
+                    <button onclick="downloadReportHtml()" class="px-3.5 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition">
+                        인쇄용 HTML 다운로드
+                    </button>
+                    <button onclick="closePrintReportModal()" class="px-3 py-1.5 text-xs font-medium bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg transition">
+                        닫기
+                    </button>
+                </div>
+            </div>
+            <!-- 실제 A4 보고서 본문 컨테이너 -->
+            <div id="printReportContent" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6 text-xs leading-relaxed">
+                <!-- JS로 동적 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- 상단 종합 판정 대시보드 (KPI Cards) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- 카드 1: 계획 최종 침하량 -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 print-shadow-none">
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">계획하중 총 침하량 ($S_{total}$)</div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span id="kpiTotalSettlement" class="text-2xl sm:text-3xl font-bold text-slate-900">0.00</span>
+                    <span class="text-sm font-medium text-slate-500">cm</span>
+                </div>
+                <div id="kpiConsolidationState" class="mt-2 text-xs text-slate-500">점성토 압밀 + 사질토 즉시</div>
+            </div>
+
+            <!-- 카드 2: 1단계 선행하중 단독 검토 -->
+            <div id="kpiPreloadCard" class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 print-shadow-none transition-colors">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">1단계: 선행하중 단독</span>
+                    <span id="kpiPreloadBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-100 text-rose-700">판정중</span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span class="text-xs text-slate-500">잔류:</span>
+                    <span id="kpiPreloadResidual" class="text-2xl sm:text-3xl font-bold text-slate-900">0.00</span>
+                    <span class="text-sm font-medium text-slate-500">cm</span>
+                </div>
+                <div id="kpiPreloadSub" class="mt-2 text-xs text-slate-500">목표 방치기간 내 압밀도: 0.0%</div>
+            </div>
+
+            <!-- 카드 3: 2단계 PBD 연직배수 적용 검토 -->
+            <div id="kpiPbdCard" class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 print-shadow-none transition-colors">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">2단계: PBD 공법 적용</span>
+                    <span id="kpiPbdBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700">판정중</span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span class="text-xs text-slate-500">잔류:</span>
+                    <span id="kpiPbdResidual" class="text-2xl sm:text-3xl font-bold text-slate-900">0.00</span>
+                    <span class="text-sm font-medium text-slate-500">cm</span>
+                </div>
+                <div id="kpiPbdSub" class="mt-2 text-xs text-slate-500">설계간격 적용 시 합성압밀도: 0.0%</div>
+            </div>
+
+            <!-- 카드 4: 전문가 최종 설계 권장안 -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-5 rounded-xl shadow-sm border border-slate-700">
+                <div class="text-xs font-semibold text-blue-300 uppercase tracking-wider">최적 공법 및 배수간격 제안</div>
+                <div id="kpiRecommendationTitle" class="mt-2 text-lg sm:text-xl font-bold text-white leading-snug">
+                    계산 중...
+                </div>
+                <div id="kpiRecommendationDetail" class="mt-2 text-xs text-slate-300 leading-relaxed">
+                    허용 잔류침하량(10.0cm) 기준 자동 역산 결과
+                </div>
+            </div>
+        </section>
+
+        <!-- 메인 2단 그리드: 좌측 입력 조건 / 우측 상세 계산과정 및 그래프 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- 좌측: 설계 입력 파라미터 패널 (5 Columns) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- 1. 성토 및 도로 포장 하중 조건 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex justify-between items-center">
+                        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center">1</span>
+                            성토 및 도로 포장 하중 조건
+                        </h2>
+                        <span class="text-xs text-slate-500">상재하중 환산</span>
+                    </div>
+                    <div class="p-5 grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">계획 성토고 ($H_f$)</label>
+                            <div class="relative">
+                                <input type="number" id="embankmentHeight" value="5.0" step="0.1" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">성토재 단위중량 ($\gamma_f$)</label>
+                            <div class="relative">
+                                <input type="number" id="embankmentGamma" value="19.0" step="0.5" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <span class="absolute right-3 top-2 text-xs text-slate-400">kN/m³</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">여유성토고 (Surcharge, $H_s$)</label>
+                            <div class="relative">
+                                <input type="number" id="surchargeHeight" value="1.0" step="0.1" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">포장 단면 프리셋</label>
+                            <select id="pavementPreset" onchange="applyPavementPreset()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs">
+                                <option value="0.65,23.5" selected>표준 아스팔트 포장 (0.65m)</option>
+                                <option value="0.80,23.5">중차량 아스팔트 포장 (0.80m)</option>
+                                <option value="0.55,24.0">콘크리트 슬래브 포장 (0.55m)</option>
+                                <option value="custom">직접 입력 (사용자 정의)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">도로 포장 두께 ($H_p$)</label>
+                            <div class="relative">
+                                <input type="number" id="pavementThickness" value="0.65" step="0.05" oninput="onPavementCustomInput()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">포장 평균 단위중량 ($\gamma_p$)</label>
+                            <div class="relative">
+                                <input type="number" id="pavementGamma" value="23.5" step="0.5" oninput="onPavementCustomInput()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <span class="absolute right-3 top-2 text-xs text-slate-400">kN/m³</span>
+                            </div>
+                        </div>
+                        <div class="col-span-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 flex justify-between items-center text-xs">
+                            <span class="text-slate-600 font-medium">포장하중 성토재 환산고 ($H_{eq,p} = H_p \cdot \gamma_p / \gamma_f$)</span>
+                            <span id="pavementEqDisplay" class="font-bold text-blue-700">0.80 m (15.28 kPa)</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">목표 방치기간 ($t_{design}$)</label>
+                            <div class="relative">
+                                <input type="number" id="targetDays" value="180" step="10" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <span class="absolute right-3 top-2 text-xs text-slate-400">일</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">허용 잔류침하량 ($S_{allow}$)</label>
+                            <div class="relative">
+                                <input type="number" id="allowableResidual" value="10.0" step="0.5" oninput="calculateAll()" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-lg font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <span class="absolute right-3 top-2 text-xs text-amber-600">cm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1-2. 다단계 성토 쌓기속도 및 단계별 방치기간 설정 (신규 추가) -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex justify-between items-center">
+                        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-xs flex items-center justify-center">1-2</span>
+                            성토 쌓기속도 및 단계별 방치기간 계획
+                        </h2>
+                        <button onclick="addEmbankmentStage()" class="no-print px-2.5 py-1 text-[11px] font-semibold bg-teal-100 hover:bg-teal-200 text-teal-900 rounded border border-teal-300 transition">
+                            + 성토 단계 추가
+                        </button>
+                    </div>
+                    <div class="p-5 space-y-3 text-sm">
+                        <div class="grid grid-cols-2 gap-3 pb-2 border-b border-slate-100">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">표준 쌓기속도 ($v_{fill}$)</label>
+                                <div class="relative">
+                                    <input type="number" id="fillRate" value="0.05" step="0.01" min="0.01" oninput="syncStageDurationsFromRate()" class="w-full px-3 py-1.5 bg-teal-50/40 border border-teal-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                    <span class="absolute right-3 top-1.5 text-xs text-slate-400">m/일</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 rounded-lg p-2 border border-slate-200 flex flex-col justify-center">
+                                <span class="text-[11px] text-slate-500">총 소요 공사기간 (성토+방치)</span>
+                                <span id="totalConstructionDaysDisplay" class="text-xs font-bold text-teal-800 mt-0.5">성토 120일 + 방치 180일 = 300일</span>
+                            </div>
+                        </div>
+
+                        <!-- 단계별 성토 및 방치기간 리스트 -->
+                        <div id="embankmentStagesContainer" class="space-y-2.5">
+                            <!-- JS로 동적 렌더링 -->
+                        </div>
+                        <div class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-200">
+                            * Terzaghi 점증재하 보정 적용: 각 성토 단계의 하중 증가 구간($\Delta t_{fill}$) 동안 평균 $0.5 \Delta t_{fill}$ 만큼 유효 압밀시간이 반영됩니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 다층 지반 주상도 및 토질정수 입력 (사질토 / 점성토 구분 및 지층 추가) -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex justify-between items-center">
+                        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center">2</span>
+                            다층 지반 주상도 및 지층별 토질정수
+                        </h2>
+                        <div class="flex items-center gap-1.5 no-print">
+                            <button onclick="addSoilLayer('sand')" class="px-2.5 py-1 text-[11px] font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 rounded border border-amber-300 transition">
+                                + 사질토층
+                            </button>
+                            <button onclick="addSoilLayer('clay')" class="px-2.5 py-1 text-[11px] font-semibold bg-blue-100 hover:bg-blue-200 text-blue-900 rounded border border-blue-300 transition">
+                                + 점성토층
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-4 text-sm">
+                        <div class="grid grid-cols-2 gap-4 pb-3 border-b border-slate-100">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">지하수위 심도 ($G.W.L$)</label>
+                                <div class="relative">
+                                    <input type="number" id="waterTableDepth" value="1.0" step="0.1" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <span class="absolute right-3 top-2 text-xs text-slate-400">GL-m</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">전체 배수조건 (연직배수)</label>
+                                <select id="drainageCondition" onchange="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs">
+                                    <option value="2" selected>양면배수 (상·하부 투수층)</option>
+                                    <option value="1">단면배수 (하부 불투수 기반암)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 동적 지층 카드 컨테이너 -->
+                        <div id="soilLayersContainer" class="space-y-3">
+                            <!-- JS로 사질토/점성토 지층 카드 렌더링 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 연직배수공법 (PBD) 설계 제원 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex justify-between items-center">
+                        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">3</span>
+                            PBD (Plastic Board Drain) 설계 제원
+                        </h2>
+                        <button onclick="applyOptimalSpacing()" class="no-print px-2.5 py-1 text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-md border border-indigo-200 transition">
+                            최적 PBD 간격 자동 적용
+                        </button>
+                    </div>
+                    <div class="p-5 grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">PBD 배수재 규격 ($a \times b$)</label>
+                            <select id="pbdSize" onchange="calculateAll()" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                                <option value="100,4" selected>100 mm × 4.0 mm (표준형)</option>
+                                <option value="100,3">100 mm × 3.0 mm (박형)</option>
+                                <option value="100,5">100 mm × 5.0 mm (고통수능)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">타설 배열 방식</label>
+                            <select id="pbdPattern" onchange="calculateAll()" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                                <option value="square" selected>정방형 배열 ($d_e = 1.128 S$)</option>
+                                <option value="triangle">정삼각형 배열 ($d_e = 1.050 S$)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">검토 타설 간격 ($S$)</label>
+                            <div class="relative">
+                                <input type="number" id="pbdSpacing" value="1.2" step="0.1" min="0.6" max="3.0" oninput="calculateAll()" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-bold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">교란(Smear) 저감계수 ($\eta$)</label>
+                            <div class="relative">
+                                <input type="number" id="smearFactor" value="0.75" step="0.05" min="0.3" max="1.0" oninput="calculateAll()" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <span class="absolute right-3 top-2 text-xs text-slate-400">무차원</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 우측: 단계별 엔지니어링 산출 근거 및 차트 (7 Columns) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- Step 1: 지층별 지중응력 및 최종 침하량 산출 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-slate-800">STEP 1. 지층별 지중응력 및 침하량 상세 산정 (사질토 즉시 + 점성토 압밀)</h3>
+                        <span class="text-xs font-mono bg-slate-200 text-slate-700 px-2 py-0.5 rounded">Multi-Layer Analysis</span>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <!-- 지층별 상세 산출 내역표 -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 border-y border-slate-200">
+                                        <th class="py-2 px-2.5 font-semibold">지층명 (구분)</th>
+                                        <th class="py-2 px-2.5 font-semibold text-right">두께 / 심도</th>
+                                        <th class="py-2 px-2.5 font-semibold text-right">$\sigma'_{v0}$ / $P_c$</th>
+                                        <th class="py-2 px-2.5 font-semibold text-right">계획침하 ($S_{design}$)</th>
+                                        <th class="py-2 px-2.5 font-semibold text-right">선행재하 ($S_{preload}$)</th>
+                                        <th class="py-2 px-2.5 font-semibold">거동 특성</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100" id="layerDetailTableBody">
+                                    <!-- JS로 지층별 상세 행 렌더링 -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- 전체 하중 및 침하 총괄 요약표 -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 border-y border-slate-200">
+                                        <th class="py-2 px-3 font-semibold">종합 검토 항목</th>
+                                        <th class="py-2 px-3 font-semibold">산정 기준</th>
+                                        <th class="py-2 px-3 font-semibold text-right">산출값</th>
+                                        <th class="py-2 px-3 font-semibold">비고</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100" id="step1TableBody">
+                                    <!-- JS로 동적 렌더링 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: 선행하중공법(Preloading) 단독 적용 시 검토 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-slate-800">STEP 2. 선행하중공법(Preloading) 단독 적용 검토 (연직배수 무처리)</h3>
+                        <span id="step2StatusTag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">불만족 (PBD 필요)</span>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <div class="text-[11px] text-slate-500">최대배수거리 ($H_d$)</div>
+                                <div id="s2DrainDist" class="text-sm font-bold text-slate-800 mt-1">0.00 m</div>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <div class="text-[11px] text-slate-500">시간계수 ($T_v$)</div>
+                                <div id="s2Tv" class="text-sm font-bold text-slate-800 mt-1">0.000</div>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <div class="text-[11px] text-slate-500">방치기간 압밀도 ($U_v$)</div>
+                                <div id="s2Uv" class="text-sm font-bold text-blue-700 mt-1">0.0 %</div>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <div class="text-[11px] text-slate-500">공용 후 잔류침하 ($S_r$)</div>
+                                <div id="s2Residual" class="text-sm font-bold text-rose-600 mt-1">0.00 cm</div>
+                            </div>
+                        </div>
+                        <div id="step2EngineerComment" class="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                            <!-- 전문가 판정 코멘트 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: PBD 연직배수공법 설계 및 타설간격별 비교 검토 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-slate-800">STEP 3. PBD 연직배수공법 설계 (Barron 등변형률 & Carillo 합성압밀)</h3>
+                        <span class="text-xs font-mono bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Radial + Vertical</span>
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                            <div class="p-3 bg-indigo-50/50 rounded-lg border border-indigo-100">
+                                <div class="text-[11px] text-slate-500">등가직경 ($d_w$)</div>
+                                <div id="s3Dw" class="text-sm font-bold text-slate-800 mt-1">0.066 m</div>
+                            </div>
+                            <div class="p-3 bg-indigo-50/50 rounded-lg border border-indigo-100">
+                                <div class="text-[11px] text-slate-500">등가영향원 ($d_e$)</div>
+                                <div id="s3De" class="text-sm font-bold text-slate-800 mt-1">1.35 m</div>
+                            </div>
+                            <div class="p-3 bg-indigo-50/50 rounded-lg border border-indigo-100">
+                                <div class="text-[11px] text-slate-500">합성압밀도 ($U_{vh}$)</div>
+                                <div id="s3Uvh" class="text-sm font-bold text-indigo-700 mt-1">0.0 %</div>
+                            </div>
+                            <div class="p-3 bg-indigo-50/50 rounded-lg border border-indigo-100">
+                                <div class="text-[11px] text-slate-500">PBD 잔류침하 ($S_r$)</div>
+                                <div id="s3Residual" class="text-sm font-bold text-emerald-700 mt-1">0.00 cm</div>
+                            </div>
+                        </div>
+
+                        <!-- 타설간격별 비교 민감도 분석표 -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 border-y border-slate-200">
+                                        <th class="py-2 px-3 font-semibold">타설간격 ($S$)</th>
+                                        <th class="py-2 px-3 font-semibold text-right">영향원 ($d_e$)</th>
+                                        <th class="py-2 px-3 font-semibold text-right">합성압밀도 ($U_{vh}$)</th>
+                                        <th class="py-2 px-3 font-semibold text-right">$U=90\%$ 소요일</th>
+                                        <th class="py-2 px-3 font-semibold text-right">잔류침하량</th>
+                                        <th class="py-2 px-3 font-semibold text-center">기준 판정</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100" id="spacingComparisonBody">
+                                    <!-- JS로 동적 렌더링 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: 시간-침하량 거동 곡선 시각화 -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                        <h3 class="text-sm font-bold text-slate-800">STEP 4. 다단계 성토(상재하중 증가) 및 시간-침하량 복합 곡선</h3>
+                        <div class="flex flex-wrap items-center gap-3 text-[11px]">
+                            <span class="flex items-center gap-1"><span class="w-3 h-2 bg-teal-500/20 border border-teal-600 inline-block"></span>상재하중 증가(성토고)</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-500 inline-block"></span>선행하중 단독</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-1 bg-indigo-600 inline-block"></span>PBD 적용</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-0.5 border-t-2 border-dashed border-emerald-600 inline-block"></span>허용잔류 한계선</span>
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <div id="chartContainer" class="w-full h-80 relative">
+                            <!-- 반응형 SVG 복합 차트 삽입 영역 (상단: 하중/성토고 이력, 하단: 침하량 곡선) -->
+                        </div>
+                        <!-- 단계별 압밀 진도 요약 미니 테이블 -->
+                        <div class="overflow-x-auto pt-2 border-t border-slate-100">
+                            <table class="w-full text-[11px] text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-600 border-y border-slate-200">
+                                        <th class="py-1.5 px-2.5 font-semibold">시공 단계</th>
+                                        <th class="py-1.5 px-2.5 font-semibold text-right">목표 성토고</th>
+                                        <th class="py-1.5 px-2.5 font-semibold text-right">누적 상재하중</th>
+                                        <th class="py-1.5 px-2.5 font-semibold text-right">성토 / 방치일수</th>
+                                        <th class="py-1.5 px-2.5 font-semibold text-right">단계종료 시점</th>
+                                        <th class="py-1.5 px-2.5 font-semibold text-right">PBD 누적침하</th>
+                                        <th class="py-1.5 px-2.5 font-semibold text-right">무처리 누적침하</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stageSummaryTableBody" class="divide-y divide-slate-100">
+                                    <!-- JS 렌더링 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 엔지니어링 계산 엔진 (JavaScript) -->
+    <script>
+        // 전역 결과 저장 객체 (클립보드 복사 및 최적 간격 역산용)
+        let latestResult = {};
+
+        // 다단계 성토 및 방치기간 초기 데이터 (1단계, 2단계, 3단계 선행재하)
+        let embankmentStages = [
+            { id: 1, name: '1단계 성토', targetHeight: 2.5, fillDays: 50, restDays: 45 },
+            { id: 2, name: '2단계 성토', targetHeight: 5.0, fillDays: 50, restDays: 45 },
+            { id: 3, name: '3단계(선행재하)', targetHeight: 6.0, fillDays: 20, restDays: 90 }
+        ];
+        let nextStageId = 4;
+
+        // 다층 지반 초기 데이터 (사질토 및 점성토 혼합 표준 주상도)
+        let soilLayers = [
+            {
+                id: 1,
+                type: 'sand',
+                name: '상부 매립/사질토층',
+                thickness: 2.5,
+                gammaSat: 18.5,
+                Es: 15000 // 탄성계수 (kPa) - 사질토 즉시침하 산정용
+            },
+            {
+                id: 2,
+                type: 'clay',
+                name: '상부 연약점토층 (CL)',
+                thickness: 7.0,
+                gammaSat: 16.2,
+                e0: 1.55,
+                Cc: 0.62,
+                Cr: 0.09,
+                Pc: 55.0,
+                Cv: 1.3,     // x 10^-3 cm2/s
+                chCvRatio: 1.5
+            },
+            {
+                id: 3,
+                type: 'clay',
+                name: '하부 해성점토층 (CH)',
+                thickness: 8.0,
+                gammaSat: 16.8,
+                e0: 1.38,
+                Cc: 0.54,
+                Cr: 0.08,
+                Pc: 115.0,
+                Cv: 1.7,     // x 10^-3 cm2/s
+                chCvRatio: 1.5
+            }
+        ];
+        let nextLayerId = 4;
+
+        // 알림 토스트 표시 함수
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const text = document.getElementById('toastMessage');
+            text.textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        // 도로 포장 프리셋 선택 핸들러
+        function applyPavementPreset() {
+            const val = document.getElementById('pavementPreset').value;
+            if (val !== 'custom') {
+                const [thick, gamma] = val.split(',').map(Number);
+                document.getElementById('pavementThickness').value = thick.toFixed(2);
+                document.getElementById('pavementGamma').value = gamma.toFixed(1);
+                calculateAll();
+            }
+        }
+
+        // 포장 두께/단위중량 직접 수정 시 프리셋을 '사용자 정의'로 전환
+        function onPavementCustomInput() {
+            document.getElementById('pavementPreset').value = 'custom';
+            calculateAll();
+        }
+
+        // 지층 추가 함수 (사질토 또는 점성토)
+        function addSoilLayer(type) {
+            const count = soilLayers.filter(l => l.type === type).length + 1;
+            if (type === 'sand') {
+                soilLayers.push({
+                    id: nextLayerId++,
+                    type: 'sand',
+                    name: `사질토층 #${count}`,
+                    thickness: 2.0,
+                    gammaSat: 18.5,
+                    Es: 18000
+                });
+            } else {
+                soilLayers.push({
+                    id: nextLayerId++,
+                    type: 'clay',
+                    name: `점성토층 #${count}`,
+                    thickness: 5.0,
+                    gammaSat: 16.5,
+                    e0: 1.40,
+                    Cc: 0.55,
+                    Cr: 0.08,
+                    Pc: 90.0,
+                    Cv: 1.5,
+                    chCvRatio: 1.5
+                });
+            }
+            renderSoilLayersUI();
+            calculateAll();
+            showToast(`${type === 'sand' ? '사질토층' : '점성토층'}이 추가되었습니다.`);
+        }
+
+        // 지층 삭제 함수
+        function removeSoilLayer(id) {
+            const clayCount = soilLayers.filter(l => l.type === 'clay').length;
+            const target = soilLayers.find(l => l.id === id);
+            if (target && target.type === 'clay' && clayCount <= 1) {
+                showToast("압밀침하 검토를 위해 최소 1개 이상의 점성토층이 필요합니다.");
+                return;
+            }
+            soilLayers = soilLayers.filter(l => l.id !== id);
+            renderSoilLayersUI();
+            calculateAll();
+        }
+
+        // 지층 순서 이동
+        function moveSoilLayer(index, dir) {
+            const newIdx = index + dir;
+            if (newIdx < 0 || newIdx >= soilLayers.length) return;
+            const temp = soilLayers[index];
+            soilLayers[index] = soilLayers[newIdx];
+            soilLayers[newIdx] = temp;
+            renderSoilLayersUI();
+            calculateAll();
+        }
+
+        // 지층 개별 속성 업데이트
+        function updateLayerField(id, field, value) {
+            const layer = soilLayers.find(l => l.id === id);
+            if (!layer) return;
+            if (field === 'name') {
+                layer[field] = value;
+            } else {
+                layer[field] = parseFloat(value) || 0;
+            }
+            calculateAll();
+        }
+
+        // 성토 단계 추가 함수
+        function addEmbankmentStage() {
+            const Hf = parseFloat(document.getElementById('embankmentHeight').value) || 5.0;
+            const Hs = parseFloat(document.getElementById('surchargeHeight').value) || 1.0;
+            const maxH = Hf + Hs;
+            const rate = Math.max(0.01, parseFloat(document.getElementById('fillRate').value) || 0.05);
+
+            const prevH = embankmentStages.length > 0 ? embankmentStages[embankmentStages.length - 1].targetHeight : 0;
+            const nextH = Math.min(maxH, Math.round((prevH + 1.0) * 10) / 10);
+            const deltaH = Math.max(0.1, nextH - prevH);
+            const fDays = Math.max(5, Math.round(deltaH / rate));
+
+            embankmentStages.push({
+                id: nextStageId++,
+                name: `${embankmentStages.length + 1}단계 성토`,
+                targetHeight: nextH,
+                fillDays: fDays,
+                restDays: 30
+            });
+            renderEmbankmentStagesUI();
+            calculateAll();
+            showToast("성토 단계가 추가되었습니다.");
+        }
+
+        // 성토 단계 삭제 함수
+        function removeEmbankmentStage(id) {
+            if (embankmentStages.length <= 1) {
+                showToast("최소 1개 이상의 성토 단계가 필요합니다.");
+                return;
+            }
+            embankmentStages = embankmentStages.filter(s => s.id !== id);
+            renderEmbankmentStagesUI();
+            calculateAll();
+        }
+
+        // 쌓기속도 변경 시 각 단계 성토일수 자동 재계산
+        function syncStageDurationsFromRate() {
+            const rate = Math.max(0.01, parseFloat(document.getElementById('fillRate').value) || 0.05);
+            let prevH = 0;
+            embankmentStages.forEach(st => {
+                const dh = Math.max(0, st.targetHeight - prevH);
+                st.fillDays = Math.max(1, Math.round(dh / rate));
+                prevH = st.targetHeight;
+            });
+            renderEmbankmentStagesUI();
+            calculateAll();
+        }
+
+        // 성토 단계 속성 업데이트
+        function updateStageField(id, field, value) {
+            const st = embankmentStages.find(s => s.id === id);
+            if (!st) return;
+            if (field === 'name') {
+                st[field] = value;
+            } else {
+                st[field] = Math.max(0, parseFloat(value) || 0);
+                // 목표 성토고 변경 시 쌓기속도 기준으로 성토일수 자동 갱신
+                if (field === 'targetHeight') {
+                    const rate = Math.max(0.01, parseFloat(document.getElementById('fillRate').value) || 0.05);
+                    const idx = embankmentStages.findIndex(s => s.id === id);
+                    const prevH = idx > 0 ? embankmentStages[idx - 1].targetHeight : 0;
+                    const dh = Math.max(0, st.targetHeight - prevH);
+                    st.fillDays = Math.max(1, Math.round(dh / rate));
+                    renderEmbankmentStagesUI();
+                }
+            }
+            calculateAll();
+        }
+
+        // 다단계 성토 UI 렌더링
+        function renderEmbankmentStagesUI() {
+            const container = document.getElementById('embankmentStagesContainer');
+            let prevH = 0;
+            container.innerHTML = embankmentStages.map((st, idx) => {
+                const dh = Math.max(0, st.targetHeight - prevH);
+                const actualRate = st.fillDays > 0 ? (dh / st.fillDays) : 0;
+                prevH = st.targetHeight;
+
+                return `
+                    <div class="p-2.5 rounded-lg border border-teal-200 bg-teal-50/20 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-2">
+                                <span class="px-1.5 py-0.5 text-[10px] font-bold bg-teal-600 text-white rounded">Stage ${idx + 1}</span>
+                                <input type="text" value="${st.name}" onchange="updateStageField(${st.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-dashed border-slate-300 focus:outline-none w-28">
+                                <span class="text-[10px] text-teal-700 font-mono">(속도: ${actualRate.toFixed(3)} m/일)</span>
+                            </div>
+                            <button onclick="removeEmbankmentStage(${st.id})" class="no-print text-xs text-rose-400 hover:text-rose-600 font-bold px-1">✕</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-xs">
+                            <div>
+                                <label class="block text-[10px] text-slate-500">누적 성토고 (m)</label>
+                                <input type="number" value="${st.targetHeight}" step="0.5" min="0.5" oninput="updateStageField(${st.id}, 'targetHeight', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 rounded font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-500">성토기간 (일)</label>
+                                <input type="number" value="${st.fillDays}" step="5" min="1" oninput="updateStageField(${st.id}, 'fillDays', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 rounded font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-500">방치기간 (일)</label>
+                                <input type="number" value="${st.restDays}" step="10" min="0" oninput="updateStageField(${st.id}, 'restDays', this.value)" class="w-full px-2 py-1 bg-white border border-slate-200 rounded font-semibold text-teal-900">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 지층 카드 UI 렌더링
+        function renderSoilLayersUI() {
+            const container = document.getElementById('soilLayersContainer');
+            let currentDepth = 0;
+
+            container.innerHTML = soilLayers.map((layer, idx) => {
+                const topD = currentDepth;
+                const botD = currentDepth + layer.thickness;
+                currentDepth = botD;
+
+                const isSand = layer.type === 'sand';
+                const badgeClass = isSand ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-blue-100 text-blue-800 border-blue-300';
+                const borderClass = isSand ? 'border-amber-200 bg-amber-50/20' : 'border-blue-200 bg-blue-50/20';
+
+                if (isSand) {
+                    return `
+                        <div class="p-3.5 rounded-xl border ${borderClass} space-y-2.5">
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${badgeClass}">사질토 (즉시침하)</span>
+                                    <input type="text" value="${layer.name}" onchange="updateLayerField(${layer.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-dashed border-slate-300 focus:outline-none focus:border-amber-500 w-32 sm:w-36">
+                                    <span class="text-[11px] text-slate-400 font-mono">GL-${topD.toFixed(1)}~${botD.toFixed(1)}m</span>
+                                </div>
+                                <div class="flex items-center gap-1 no-print">
+                                    <button onclick="moveSoilLayer(${idx}, -1)" class="p-1 text-slate-400 hover:text-slate-700" title="위로">▲</button>
+                                    <button onclick="moveSoilLayer(${idx}, 1)" class="p-1 text-slate-400 hover:text-slate-700" title="아래로">▼</button>
+                                    <button onclick="removeSoilLayer(${layer.id})" class="p-1 text-rose-400 hover:text-rose-600 font-bold" title="삭제">✕</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2.5 text-xs">
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">층후 $H$ (m)</label>
+                                    <input type="number" value="${layer.thickness}" step="0.5" min="0.1" oninput="updateLayerField(${layer.id}, 'thickness', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">포화중량 $\gamma_{sat}$ (kN/m³)</label>
+                                    <input type="number" value="${layer.gammaSat}" step="0.1" oninput="updateLayerField(${layer.id}, 'gammaSat', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">탄성계수 $E_s$ (kPa)</label>
+                                    <input type="number" value="${layer.Es}" step="1000" oninput="updateLayerField(${layer.id}, 'Es', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="p-3.5 rounded-xl border ${borderClass} space-y-2.5">
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${badgeClass}">점성토 (압밀침하)</span>
+                                    <input type="text" value="${layer.name}" onchange="updateLayerField(${layer.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-dashed border-slate-300 focus:outline-none focus:border-blue-500 w-32 sm:w-36">
+                                    <span class="text-[11px] text-slate-400 font-mono">GL-${topD.toFixed(1)}~${botD.toFixed(1)}m</span>
+                                </div>
+                                <div class="flex items-center gap-1 no-print">
+                                    <button onclick="moveSoilLayer(${idx}, -1)" class="p-1 text-slate-400 hover:text-slate-700" title="위로">▲</button>
+                                    <button onclick="moveSoilLayer(${idx}, 1)" class="p-1 text-slate-400 hover:text-slate-700" title="아래로">▼</button>
+                                    <button onclick="removeSoilLayer(${layer.id})" class="p-1 text-rose-400 hover:text-rose-600 font-bold" title="삭제">✕</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 text-xs">
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">층후 $H$ (m)</label>
+                                    <input type="number" value="${layer.thickness}" step="0.5" min="0.5" oninput="updateLayerField(${layer.id}, 'thickness', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">$\gamma_{sat}$ (kN/m³)</label>
+                                    <input type="number" value="${layer.gammaSat}" step="0.1" oninput="updateLayerField(${layer.id}, 'gammaSat', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">초기간극비 $e_0$</label>
+                                    <input type="number" value="${layer.e0}" step="0.05" oninput="updateLayerField(${layer.id}, 'e0', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">선행압밀 $P_c$ (kPa)</label>
+                                    <input type="number" value="${layer.Pc}" step="5" oninput="updateLayerField(${layer.id}, 'Pc', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">압축지수 $C_c$</label>
+                                    <input type="number" value="${layer.Cc}" step="0.01" oninput="updateLayerField(${layer.id}, 'Cc', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">재압축 $C_r$</label>
+                                    <input type="number" value="${layer.Cr}" step="0.01" oninput="updateLayerField(${layer.id}, 'Cr', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">$C_v$ ($\times 10^{-3}$)</label>
+                                    <input type="number" value="${layer.Cv}" step="0.1" oninput="updateLayerField(${layer.id}, 'Cv', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-slate-500 mb-0.5">$C_h / C_v$ 비</label>
+                                    <input type="number" value="${layer.chCvRatio}" step="0.1" oninput="updateLayerField(${layer.id}, 'chCvRatio', this.value)" class="w-full px-2 py-1.5 bg-white border border-slate-200 rounded font-semibold">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        // 표준 예제 초기화
+        function resetToDefault() {
+            document.getElementById('embankmentHeight').value = 5.0;
+            document.getElementById('embankmentGamma').value = 19.0;
+            document.getElementById('surchargeHeight').value = 1.0;
+            document.getElementById('pavementPreset').value = "0.65,23.5";
+            document.getElementById('pavementThickness').value = 0.65;
+            document.getElementById('pavementGamma').value = 23.5;
+            document.getElementById('targetDays').value = 180;
+            document.getElementById('allowableResidual').value = 10.0;
+            document.getElementById('fillRate').value = 0.05;
+
+            embankmentStages = [
+                { id: 1, name: '1단계 성토', targetHeight: 2.5, fillDays: 50, restDays: 45 },
+                { id: 2, name: '2단계 성토', targetHeight: 5.0, fillDays: 50, restDays: 45 },
+                { id: 3, name: '3단계(선행재하)', targetHeight: 6.0, fillDays: 20, restDays: 90 }
+            ];
+            nextStageId = 4;
+
+            document.getElementById('waterTableDepth').value = 1.0;
+            document.getElementById('drainageCondition').value = "2";
+
+            soilLayers = [
+                { id: 1, type: 'sand', name: '상부 매립/사질토층', thickness: 2.5, gammaSat: 18.5, Es: 15000 },
+                { id: 2, type: 'clay', name: '상부 연약점토층 (CL)', thickness: 7.0, gammaSat: 16.2, e0: 1.55, Cc: 0.62, Cr: 0.09, Pc: 55.0, Cv: 1.3, chCvRatio: 1.5 },
+                { id: 3, type: 'clay', name: '하부 해성점토층 (CH)', thickness: 8.0, gammaSat: 16.8, e0: 1.38, Cc: 0.54, Cr: 0.08, Pc: 115.0, Cv: 1.7, chCvRatio: 1.5 }
+            ];
+            nextLayerId = 4;
+
+            document.getElementById('pbdSize').value = "100,4";
+            document.getElementById('pbdPattern').value = "square";
+            document.getElementById('pbdSpacing').value = 1.2;
+            document.getElementById('smearFactor').value = 0.75;
+
+            renderEmbankmentStagesUI();
+            renderSoilLayersUI();
+            calculateAll();
+            showToast("도로공사 다층지반 및 다단계 성토 표준 조건으로 초기화되었습니다.");
+        }
+
+        // Terzaghi 1차원 연직압밀도 Uv 산정 (근사해)
+        function calcUv(Tv) {
+            if (Tv <= 0) return 0;
+            if (Tv < 0.217) {
+                return Math.min(1, Math.sqrt((4 * Tv) / Math.PI));
+            } else {
+                const U = 1 - (8 / (Math.PI * Math.PI)) * Math.exp(-(Math.PI * Math.PI / 4) * Tv);
+                return Math.min(1, Math.max(0, U));
+            }
+        }
+
+        // 특정 PBD 간격(S) 및 시간(t)에서의 압밀도 및 잔류침하량 계산 (Barron 등변형률 + Carillo 합성)
+        function evaluatePbdAtTime(S_val, days, params) {
+            const { H_drain, Cv_m2_day, Ch_eff_m2_day, dw, patternCoef, Sc_design, Sc_total_surcharge } = params;
+
+            // 연직 압밀도 Uv
+            const Tv = (Cv_m2_day * days) / (H_drain * H_drain);
+            const Uv = calcUv(Tv);
+
+            // 방사방향(수평) 압밀도 Uh (Barron 등변형률 이론)
+            const de = patternCoef * S_val;
+            const n = Math.max(1.5, de / dw);
+            const Fn = (Math.pow(n, 2) / (Math.pow(n, 2) - 1)) * Math.log(n) - (3 * Math.pow(n, 2) - 1) / (4 * Math.pow(n, 2));
+            const Th = (Ch_eff_m2_day * days) / (de * de);
+            const Uh = Math.min(1, Math.max(0, 1 - Math.exp((-8 * Th) / Fn)));
+
+            // Carillo 합성 압밀도 Uvh
+            const Uvh = 1 - (1 - Uv) * (1 - Uh);
+
+            // t일 시점 발생 침하량 (선행하중 기준 점성토 압밀침하량)
+            const settled_t = Sc_total_surcharge * Uvh;
+
+            // 공용 개시 후 잔류침하량 = 계획하중 점성토 최종침하량 - 방치기간 내 완료된 침하량
+            const residual = Math.max(0, Sc_design - settled_t);
+
+            // Uvh = 90% 도달 소요 일수 수치 탐색
+            let t90 = 0;
+            for (let d = 1; d <= 3650; d++) {
+                const tv_d = (Cv_m2_day * d) / (H_drain * H_drain);
+                const uv_d = calcUv(tv_d);
+                const th_d = (Ch_eff_m2_day * d) / (de * de);
+                const uh_d = 1 - Math.exp((-8 * th_d) / Fn);
+                const uvh_d = 1 - (1 - uv_d) * (1 - uh_d);
+                if (uvh_d >= 0.90) {
+                    t90 = d;
+                    break;
+                }
+            }
+
+            return { S: S_val, de, n, Fn, Tv, Uv, Th, Uh, Uvh, settled_t, residual, t90: t90 || ">3650" };
+        }
+
+        // 다단계 점증재하(Ramp Loading) 시간-침하량 시뮬레이션 함수 (중첩의 원리 적용)
+        function simulateMultiStageHistory(maxDay, S_pbd, simParams, stageSchedule, gamma_f, qp, calcTotalSettlementForLoad) {
+            const { H_drain, Cv_m2_day, Ch_eff_m2_day, dw, patternCoef } = simParams;
+            const de = patternCoef * S_pbd;
+            const n = Math.max(1.5, de / dw);
+            const Fn = (Math.pow(n, 2) / (Math.pow(n, 2) - 1)) * Math.log(n) - (3 * Math.pow(n, 2) - 1) / (4 * Math.pow(n, 2));
+
+            // 임의의 유효 경과시간 dt에 대한 압밀도 Uv, Uvh 계산 헬퍼
+            const getUAtDt = (dt) => {
+                if (dt <= 0) return { uv: 0, uvh: 0 };
+                const tv = (Cv_m2_day * dt) / (H_drain * H_drain);
+                const uv = calcUv(tv);
+                const th = (Ch_eff_m2_day * dt) / (de * de);
+                const uh = Math.min(1, Math.max(0, 1 - Math.exp((-8 * th) / Fn)));
+                const uvh = 1 - (1 - uv) * (1 - uh);
+                return { uv, uvh };
+            };
+
+            // 특정 시점 t에서의 상태 반환
+            const evalAtDay = (t) => {
+                let currentFillH = 0;
+                let currentLoadKpa = 0;
+                let sandSettle = 0;
+                let clayPreload = 0;
+                let clayPbd = 0;
+
+                // 0일차 도로포장 등가 또는 초기하중은 최종단계 방치완료 후 재하되거나 선행하중에 포함됨
+                // 여기서는 성토하중 단계별 점증재하 + 마지막 단계 방치기간 중 포장등가하중(surcharge 포함) 반영
+                stageSchedule.forEach((st, idx) => {
+                    const isLastStage = (idx === stageSchedule.length - 1);
+                    // 각 단계의 하중 증분 (마지막 단계에는 포장환산하중까지 포함된 선행하중 목표치 도달)
+                    const targetStageLoad = st.cumLoadKpa;
+                    const prevStageLoad = idx > 0 ? stageSchedule[idx - 1].cumLoadKpa : 0;
+                    const dLoad = Math.max(0, targetStageLoad - prevStageLoad);
+
+                    const targetStageH = st.targetHeight;
+                    const prevStageH = idx > 0 ? stageSchedule[idx - 1].targetHeight : 0;
+                    const dH = Math.max(0, targetStageH - prevStageH);
+
+                    if (t <= st.startDay) return;
+
+                    // 현재 시점 t까지 해당 단계에서 재하된 비율 alpha (0 ~ 1)
+                    let alpha = 1.0;
+                    let effDt = 0;
+
+                    if (t < st.fillEndDay) {
+                        // 성토 진행 중 (선형 증가): 유효 압밀시간은 경과시간의 절반 (Terzaghi 점증재하 근사)
+                        const elapsedFill = t - st.startDay;
+                        alpha = st.fillDays > 0 ? (elapsedFill / st.fillDays) : 1.0;
+                        effDt = 0.5 * elapsedFill;
+                    } else {
+                        // 성토 완료 후 방치기간 중: 유효 압밀시간 = 0.5 * 성토일수 + 방치경과일수
+                        alpha = 1.0;
+                        effDt = (0.5 * st.fillDays) + (t - st.fillEndDay);
+                    }
+
+                    currentFillH += dH * alpha;
+                    currentLoadKpa += dLoad * alpha;
+
+                    // 해당 단계 하중 증분에 대한 최종 침하량 증분 계산
+                    const prevRes = calcTotalSettlementForLoad(prevStageLoad);
+                    const currTargetRes = calcTotalSettlementForLoad(prevStageLoad + dLoad * alpha);
+
+                    const dSand = Math.max(0, currTargetRes.sand - prevRes.sand);
+                    const dClay = Math.max(0, currTargetRes.clay - prevRes.clay);
+
+                    const U = getUAtDt(effDt);
+                    sandSettle += dSand;
+                    clayPreload += dClay * U.uv;
+                    clayPbd += dClay * U.uvh;
+                });
+
+                return {
+                    day: t,
+                    fillHeight: currentFillH,
+                    loadKpa: currentLoadKpa,
+                    settlePreload: sandSettle + clayPreload,
+                    settlePbd: sandSettle + clayPbd,
+                    clayPreload,
+                    clayPbd
+                };
+            };
+
+            return evalAtDay;
+        }
+
+        // 메인 전체 계산 실행 함수
+        function calculateAll() {
+            // 1. 성토 및 포장 하중 파싱
+            const Hf = Math.max(0, parseFloat(document.getElementById('embankmentHeight').value) || 0);
+            const gamma_f = Math.max(1, parseFloat(document.getElementById('embankmentGamma').value) || 19.0);
+            const Hs = Math.max(0, parseFloat(document.getElementById('surchargeHeight').value) || 0);
+            const Hp = Math.max(0, parseFloat(document.getElementById('pavementThickness').value) || 0);
+            const gamma_p = Math.max(1, parseFloat(document.getElementById('pavementGamma').value) || 23.5);
+            const t_design = Math.max(1, parseFloat(document.getElementById('targetDays').value) || 180);
+            const S_allow = Math.max(0.1, parseFloat(document.getElementById('allowableResidual').value) || 10.0);
+
+            // 도로 포장 두께 -> 성토재 등가 쌓기하중 및 환산고 계산
+            const qp = Hp * gamma_p; // 포장 상재하중 (kPa)
+            const H_eq_pavement = qp / gamma_f; // 성토재 등가 환산고 (m)
+            document.getElementById('pavementEqDisplay').textContent = `${H_eq_pavement.toFixed(2)} m (${qp.toFixed(1)} kPa)`;
+
+            const drainCond = parseInt(document.getElementById('drainageCondition').value) || 2;
+            const gwl = Math.max(0, parseFloat(document.getElementById('waterTableDepth').value) || 0);
+
+            const pbdDims = document.getElementById('pbdSize').value.split(',').map(Number);
+            const pbdPattern = document.getElementById('pbdPattern').value;
+            const S_user = Math.max(0.5, parseFloat(document.getElementById('pbdSpacing').value) || 1.2);
+            const smearFactor = Math.max(0.1, parseFloat(document.getElementById('smearFactor').value) || 0.75);
+
+            // 하중 증분 계산
+            // (A) 계획 최종하중 (계획성토 + 포장하중)
+            const delta_P_design = (Hf * gamma_f) + qp;
+            // (B) 선행재하하중 (계획성토 + 여유성토 + 포장하중)
+            const delta_P_surcharge = ((Hf + Hs) * gamma_f) + qp;
+
+            // 1차 압밀침하량 산정 함수 (점성토용)
+            function calcPrimarySettlement(p0, dp, pc, h_m, e_0, cc, cr) {
+                const pf = p0 + dp;
+                let s_m = 0;
+                if (pf <= pc) {
+                    s_m = (cr * h_m / (1 + e_0)) * Math.log10(pf / p0);
+                } else if (p0 >= pc) {
+                    s_m = (cc * h_m / (1 + e_0)) * Math.log10(pf / p0);
+                } else {
+                    const s1 = (cr * h_m / (1 + e_0)) * Math.log10(pc / p0);
+                    const s2 = (cc * h_m / (1 + e_0)) * Math.log10(pf / pc);
+                    s_m = s1 + s2;
+                }
+                return Math.max(0, s_m * 100); // cm 변환
+            }
+
+            // 2. 다층 지반 층별 유효상재하중 및 침하량 적산
+            const gamma_w = 9.81;
+            let cumDepth = 0;
+            let cumEffectiveStress = 0;
+
+            let totalSandImmediate_design = 0;
+            let totalSandImmediate_surcharge = 0;
+            let totalClaySc_design = 0;
+            let totalClaySc_surcharge = 0;
+            let totalClayThickness = 0;
+
+            // 등가 압밀계수 산출용 가중 누적 변수
+            let weightedCv_num = 0;
+            let weightedChCv_num = 0;
+            let weightedOcr_num = 0;
+
+            // 임의 상재하중(kPa)에 대한 전체 지층 즉시침하 및 압밀침하 계산기 (다단계 성토용)
+            const layerMetaList = [];
+
+            const layerResults = soilLayers.map(layer => {
+                const topD = cumDepth;
+                const botD = cumDepth + layer.thickness;
+                const midD = (topD + botD) / 2.0;
+
+                // 해당 층 상단~중앙까지의 유효응력 증분 계산 (지하수위 고려)
+                function calcLayerEffectiveIncrement(z1, z2, gSat) {
+                    if (z2 <= gwl) return gSat * (z2 - z1);
+                    if (z1 >= gwl) return (gSat - gamma_w) * (z2 - z1);
+                    return gSat * (gwl - z1) + (gSat - gamma_w) * (z2 - gwl);
+                }
+
+                const sigma_v0_mid = Math.max(5.0, cumEffectiveStress + calcLayerEffectiveIncrement(topD, midD, layer.gammaSat));
+                // 다음 층을 위해 전체 층후 통과 후 유효응력 업데이트
+                cumEffectiveStress += calcLayerEffectiveIncrement(topD, botD, layer.gammaSat);
+                cumDepth = botD;
+
+                layerMetaList.push({ ...layer, sigma_v0_mid });
+
+                if (layer.type === 'sand') {
+                    // 사질토: 즉시침하 (탄성침하 S_e = (delta_P * H) / E_s * 100 cm)
+                    const Es_safe = Math.max(1000, layer.Es);
+                    const se_design = ((delta_P_design * layer.thickness) / Es_safe) * 100;
+                    const se_surcharge = ((delta_P_surcharge * layer.thickness) / Es_safe) * 100;
+
+                    totalSandImmediate_design += se_design;
+                    totalSandImmediate_surcharge += se_surcharge;
+
+                    return {
+                        ...layer,
+                        topD, botD, sigma_v0_mid,
+                        s_design: se_design,
+                        s_surcharge: se_surcharge,
+                        ocr: null
+                    };
+                } else {
+                    // 점성토: 1차 압밀침하
+                    const sc_design = calcPrimarySettlement(sigma_v0_mid, delta_P_design, layer.Pc, layer.thickness, layer.e0, layer.Cc, layer.Cr);
+                    const sc_surcharge = calcPrimarySettlement(sigma_v0_mid, delta_P_surcharge, layer.Pc, layer.thickness, layer.e0, layer.Cc, layer.Cr);
+                    const ocr = layer.Pc / sigma_v0_mid;
+
+                    totalClaySc_design += sc_design;
+                    totalClaySc_surcharge += sc_surcharge;
+                    totalClayThickness += layer.thickness;
+
+                    // 다층 점성토 등가 Cv 산정: H_total / sum(H_i / sqrt(Cv_i)) 방식 (KDS 다층압밀 근사해법)
+                    weightedCv_num += layer.thickness / Math.sqrt(Math.max(0.01, layer.Cv));
+                    weightedChCv_num += layer.chCvRatio * layer.thickness;
+                    weightedOcr_num += ocr * layer.thickness;
+
+                    return {
+                        ...layer,
+                        topD, botD, sigma_v0_mid,
+                        s_design: sc_design,
+                        s_surcharge: sc_surcharge,
+                        ocr
+                    };
+                }
+            });
+
+            // 임의 하중(kPa) 입력 시 전체 사질토/점성토 최종 침하량 계산 함수
+            const calcTotalSettlementForLoad = (dp_kpa) => {
+                if (dp_kpa <= 0) return { sand: 0, clay: 0 };
+                let s_sand = 0, s_clay = 0;
+                layerMetaList.forEach(l => {
+                    if (l.type === 'sand') {
+                        s_sand += ((dp_kpa * l.thickness) / Math.max(1000, l.Es)) * 100;
+                    } else {
+                        s_clay += calcPrimarySettlement(l.sigma_v0_mid, dp_kpa, l.Pc, l.thickness, l.e0, l.Cc, l.Cr);
+                    }
+                });
+                return { sand: s_sand, clay: s_clay };
+            };
+
+            // 전체 총 침하량 (사질토 즉시침하 + 점성토 1차 압밀침하)
+            const Total_S_design = totalSandImmediate_design + totalClaySc_design;
+            const Total_S_surcharge = totalSandImmediate_surcharge + totalClaySc_surcharge;
+
+            // 등가 압밀계수 및 대표 OCR 산출
+            const H_clay = Math.max(0.5, totalClayThickness);
+            const Cv_eq_raw = Math.pow(H_clay / Math.max(0.01, weightedCv_num), 2);
+            const chCvRatio_eq = weightedChCv_num / H_clay;
+            const OCR_eq = weightedOcr_num / H_clay;
+
+            // 단위 변환: (10^-3 cm^2/s) -> (m^2/day)
+            const Cv_m2_day = Cv_eq_raw * 0.00864;
+            const Ch_eff_m2_day = Cv_m2_day * chCvRatio_eq * smearFactor;
+            const H_drain = H_clay / drainCond;
+
+            // 3. STEP 2: 무처리(선행하중 단독) 검토
+            // 사질토 즉시침하는 시공 중 즉시 완료되므로 공용 후 잔류침하에는 점성토 미압밀분만 남음
+            const Tv_preload = (Cv_m2_day * t_design) / (H_drain * H_drain);
+            const Uv_preload = calcUv(Tv_preload);
+            const clay_settled_preload = totalClaySc_surcharge * Uv_preload;
+            const residual_preload = Math.max(0, totalClaySc_design - clay_settled_preload);
+            const isPreloadOK = residual_preload <= S_allow;
+
+            // 4. STEP 3: PBD 등가직경 및 설계간격 검토
+            const a_m = pbdDims[0] / 1000;
+            const b_m = pbdDims[1] / 1000;
+            const dw = (2 * (a_m + b_m)) / Math.PI;
+            const patternCoef = (pbdPattern === 'square') ? 1.128 : 1.050;
+
+            const simParams = {
+                H_drain, Cv_m2_day, Ch_eff_m2_day, dw, patternCoef,
+                Sc_design: totalClaySc_design,
+                Sc_total_surcharge: totalClaySc_surcharge,
+                sandImmediate: totalSandImmediate_design
+            };
+
+            const userPbdRes = evaluatePbdAtTime(S_user, t_design, simParams);
+            const isUserPbdOK = userPbdRes.residual <= S_allow;
+
+            // 최적 PBD 간격 역산
+            let optimalSpacing = null;
+            for (let s_try = 2.5; s_try >= 0.7; s_try = Math.round((s_try - 0.1) * 10) / 10) {
+                const res_try = evaluatePbdAtTime(s_try, t_design, simParams);
+                if (res_try.residual <= S_allow) {
+                    optimalSpacing = res_try;
+                    break;
+                }
+            }
+
+            // 요구 압밀도 계산 (점성토 기준)
+            const requiredClaySettlement = Math.max(0, totalClaySc_design - S_allow);
+            const requiredU_pct = totalClaySc_surcharge > 0 ? Math.min(99.9, (requiredClaySettlement / totalClaySc_surcharge) * 100) : 0;
+
+            // 5. 다단계 성토 스케줄 및 상재하중 증가 이력 계산
+            let cumDay = 0;
+            let totalFillDays = 0;
+            let totalRestDays = 0;
+            const stageSchedule = embankmentStages.map((st, idx) => {
+                const startDay = cumDay;
+                const fillEndDay = startDay + st.fillDays;
+                const restEndDay = fillEndDay + st.restDays;
+                cumDay = restEndDay;
+                totalFillDays += st.fillDays;
+                totalRestDays += st.restDays;
+
+                // 해당 단계 목표 성토고에 따른 상재하중 (마지막 단계에는 도로포장 등가하중 포함)
+                const isLast = (idx === embankmentStages.length - 1);
+                const cumLoadKpa = (st.targetHeight * gamma_f) + (isLast ? qp : 0);
+
+                return {
+                    ...st,
+                    startDay,
+                    fillEndDay,
+                    restEndDay,
+                    cumLoadKpa
+                };
+            });
+
+            document.getElementById('totalConstructionDaysDisplay').textContent =
+                `성토 ${totalFillDays}일 + 방치 ${totalRestDays}일 = 총 ${cumDay}일`;
+
+            const evalMultiStageAtDay = simulateMultiStageHistory(
+                cumDay, S_user, simParams, stageSchedule, gamma_f, qp, calcTotalSettlementForLoad
+            );
+
+            // 전역 저장
+            latestResult = {
+                Hf, Hs, Hp, gamma_p, qp, H_eq_pavement, t_design, S_allow,
+                H: H_clay, drainCond,
+                OCR: OCR_eq, delta_P_design, delta_P_surcharge,
+                layerResults,
+                totalSandImmediate_design, totalSandImmediate_surcharge,
+                totalClaySc_design, totalClaySc_surcharge,
+                Sc_design: Total_S_design,
+                Sc_surcharge: Total_S_surcharge,
+                Tv_preload, Uv_preload, residual_preload, isPreloadOK,
+                dw, userPbdRes, isUserPbdOK, optimalSpacing, requiredU_pct,
+                simParams,
+                stageSchedule, totalFillDays, totalRestDays, totalConstructionDays: cumDay,
+                evalMultiStageAtDay
+            };
+
+            // UI 업데이트
+            updateDashboardUI();
+            updateLayerDetailTable();
+            updateStep1Table();
+            updateStep2UI();
+            updateStep3UI();
+            renderChartSVG();
+            updateStageSummaryTable();
+        }
+
+        // 상단 KPI 대시보드 업데이트
+        function updateDashboardUI() {
+            const r = latestResult;
+            document.getElementById('kpiTotalSettlement').textContent = r.Sc_design.toFixed(2);
+            
+            const ocrText = `점성토 압밀 ${r.totalClaySc_design.toFixed(1)}cm + 사질토 즉시 ${r.totalSandImmediate_design.toFixed(1)}cm`;
+            document.getElementById('kpiConsolidationState').textContent = ocrText;
+
+            // 무처리 KPI
+            document.getElementById('kpiPreloadResidual').textContent = r.residual_preload.toFixed(2);
+            document.getElementById('kpiPreloadSub').textContent = `${r.t_design}일 경과 시 점성토 압밀도: ${(r.Uv_preload * 100).toFixed(1)}%`;
+            const preBadge = document.getElementById('kpiPreloadBadge');
+            if (r.isPreloadOK) {
+                preBadge.textContent = "기준 만족 (OK)";
+                preBadge.className = "px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700";
+            } else {
+                preBadge.textContent = `기준 초과 (>${r.S_allow}cm)`;
+                preBadge.className = "px-2 py-0.5 text-xs font-bold rounded-full bg-rose-100 text-rose-700";
+            }
+
+            // PBD KPI
+            document.getElementById('kpiPbdResidual').textContent = r.userPbdRes.residual.toFixed(2);
+            document.getElementById('kpiPbdSub').textContent = `S=${r.userPbdRes.S.toFixed(1)}m 적용 시 합성압밀도: ${(r.userPbdRes.Uvh * 100).toFixed(1)}%`;
+            const pbdBadge = document.getElementById('kpiPbdBadge');
+            if (r.isUserPbdOK) {
+                pbdBadge.textContent = "기준 만족 (OK)";
+                pbdBadge.className = "px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700";
+            } else {
+                pbdBadge.textContent = `간격 축소 필요`;
+                pbdBadge.className = "px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800";
+            }
+
+            // 전문가 최종 제안 카드
+            const recTitle = document.getElementById('kpiRecommendationTitle');
+            const recDetail = document.getElementById('kpiRecommendationDetail');
+            if (r.isPreloadOK) {
+                recTitle.textContent = "선행하중 단독 적용 가능";
+                recDetail.textContent = `연직배수 없이도 ${r.t_design}일 내 잔류침하 ${r.residual_preload.toFixed(1)}cm로 기준 만족`;
+            } else if (r.optimalSpacing) {
+                recTitle.textContent = `PBD 타설간격 S = ${r.optimalSpacing.S.toFixed(1)} m 권장`;
+                recDetail.textContent = `${r.t_design}일 후 잔류침하 ${r.optimalSpacing.residual.toFixed(2)}cm (합성압밀도 ${(r.optimalSpacing.Uvh * 100).toFixed(1)}%)`;
+            } else {
+                recTitle.textContent = "S ≤ 0.7m 또는 방치기간 연장";
+                recDetail.textContent = "초연약 대심도 지반: 여유성토 증고 또는 방치기간 확대 검토 필요";
+            }
+        }
+
+        // 지층별 상세 산출 내역표 렌더링
+        function updateLayerDetailTable() {
+            const r = latestResult;
+            const tbody = document.getElementById('layerDetailTableBody');
+            
+            let html = r.layerResults.map(l => {
+                const isSand = l.type === 'sand';
+                const badge = isSand 
+                    ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">사질토</span>`
+                    : `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">점성토</span>`;
+                
+                const stressInfo = isSand 
+                    ? `${l.sigma_v0_mid.toFixed(1)} kPa / -`
+                    : `${l.sigma_v0_mid.toFixed(1)} / ${l.Pc.toFixed(1)} kPa`;
+
+                const behavior = isSand
+                    ? `즉시침하 (Es=${l.Es.toLocaleString()} kPa)`
+                    : `OCR ${l.ocr.toFixed(2)} (${l.ocr > 1.05 ? '과압밀' : '정규압밀'})`;
+
+                return `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="py-2 px-2.5 font-medium text-slate-800">${badge} ${l.name}</td>
+                        <td class="py-2 px-2.5 text-right text-slate-600">${l.thickness.toFixed(1)}m <span class="text-[10px] text-slate-400">(${l.topD.toFixed(1)}~${l.botD.toFixed(1)})</span></td>
+                        <td class="py-2 px-2.5 text-right text-slate-600">${stressInfo}</td>
+                        <td class="py-2 px-2.5 text-right font-semibold text-slate-900">${l.s_design.toFixed(2)} cm</td>
+                        <td class="py-2 px-2.5 text-right text-slate-700">${l.s_surcharge.toFixed(2)} cm</td>
+                        <td class="py-2 px-2.5 text-slate-500 text-[11px]">${behavior}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // 소계 행 추가
+            html += `
+                <tr class="bg-slate-100/80 font-bold text-slate-900 border-t border-slate-300">
+                    <td class="py-2 px-2.5" colspan="3">전체 지층 합계 (점성토층 두께 합계: ${r.H.toFixed(1)} m)</td>
+                    <td class="py-2 px-2.5 text-right text-blue-700">${r.Sc_design.toFixed(2)} cm</td>
+                    <td class="py-2 px-2.5 text-right text-slate-800">${r.Sc_surcharge.toFixed(2)} cm</td>
+                    <td class="py-2 px-2.5 text-[11px] font-normal text-slate-600">잔류침하 검토대상: ${r.totalClaySc_design.toFixed(2)} cm</td>
+                </tr>
+            `;
+            tbody.innerHTML = html;
+        }
+
+        // STEP 1 종합 하중 및 침하 요약표 업데이트
+        function updateStep1Table() {
+            const r = latestResult;
+            const tbody = document.getElementById('step1TableBody');
+            const rows = [
+                {
+                    name: "도로 포장하중 등가 성토고 (Heq,p)",
+                    formula: "Hp · γp / γf",
+                    val: `${r.H_eq_pavement.toFixed(2)} m (${r.qp.toFixed(1)} kPa)`,
+                    note: `포장두께 ${r.Hp}m, 단위중량 ${r.gamma_p}kN/m³`
+                },
+                {
+                    name: "계획하중 증분 (ΔP_design)",
+                    formula: "(Hf + Heq,p) · γf",
+                    val: `${r.delta_P_design.toFixed(2)} kPa`,
+                    note: `성토 ${r.Hf}m + 포장환산 ${r.H_eq_pavement.toFixed(2)}m`
+                },
+                {
+                    name: "선행재하 증분 (ΔP_preload)",
+                    formula: "(Hf + Hs + Heq,p) · γf",
+                    val: `${r.delta_P_surcharge.toFixed(2)} kPa`,
+                    note: `여유성토 Hs = ${r.Hs.toFixed(1)}m 반영`
+                },
+                {
+                    name: "방치기간 요구 압밀도 (U_req)",
+                    formula: "(Sc,clay - Sallow) / Sc,clay,preload",
+                    val: `<span class="font-bold text-slate-900">${r.requiredU_pct.toFixed(1)} %</span>`,
+                    note: `점성토 압밀침하 ${r.totalClaySc_design.toFixed(2)} cm 기준`
+                }
+            ];
+
+            tbody.innerHTML = rows.map(row => `
+                <tr class="hover:bg-slate-50/80">
+                    <td class="py-2 px-3 font-medium text-slate-800">${row.name}</td>
+                    <td class="py-2 px-3 text-slate-500 font-mono text-[11px]">${row.formula}</td>
+                    <td class="py-2 px-3 text-right font-semibold text-slate-900">${row.val}</td>
+                    <td class="py-2 px-3 text-slate-500">${row.note}</td>
+                </tr>
+            `).join('');
+        }
+
+        // STEP 2 무처리 검토 UI 업데이트
+        function updateStep2UI() {
+            const r = latestResult;
+            document.getElementById('s2DrainDist').textContent = `${(r.H / r.drainCond).toFixed(2)} m`;
+            document.getElementById('s2Tv').textContent = r.Tv_preload.toFixed(4);
+            document.getElementById('s2Uv').textContent = `${(r.Uv_preload * 100).toFixed(1)} %`;
+            document.getElementById('s2Residual').textContent = `${r.residual_preload.toFixed(2)} cm`;
+
+            const tag = document.getElementById('step2StatusTag');
+            const comment = document.getElementById('step2EngineerComment');
+
+            if (r.isPreloadOK) {
+                tag.textContent = "만족 (연직배수 불필요)";
+                tag.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+                comment.className = "p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed";
+                comment.innerHTML = `<strong>[검토 의견]</strong> 선행하중(${r.Hf + r.Hs}m)만으로도 목표 방치기간(${r.t_design}일) 내 점성토 압밀도 <strong>${(r.Uv_preload * 100).toFixed(1)}%</strong>에 도달하여 공용 후 잔류침하량이 <strong>${r.residual_preload.toFixed(2)} cm</strong>로 허용기준(${r.S_allow}cm)을 만족합니다. 경제성 측면에서 PBD 없이 선행하중공법 단독 적용을 권장합니다.`;
+            } else {
+                tag.textContent = "불만족 (PBD 공법 필수)";
+                tag.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700";
+                comment.className = "p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed";
+                comment.innerHTML = `<strong>[검토 의견]</strong> 점성토층 두께(${r.H.toFixed(1)}m) 대비 방치기간(${r.t_design}일)이 부족하여, 선행하중 단독 적용 시 압밀도가 <strong>${(r.Uv_preload * 100).toFixed(1)}%</strong>에 그치며 공용 후 잔류침하량이 <strong>${r.residual_preload.toFixed(2)} cm</strong> 발생하여 허용기준(${r.S_allow}cm)을 <strong>${(r.residual_preload - r.S_allow).toFixed(2)} cm 초과</strong>합니다. 따라서 <strong>STEP 3의 PBD 연직배수공법 병행 적용</strong>이 필수적입니다.`;
+            }
+        }
+
+        // STEP 3 PBD 설계 및 민감도 비교표 업데이트
+        function updateStep3UI() {
+            const r = latestResult;
+            const u = r.userPbdRes;
+
+            document.getElementById('s3Dw').textContent = `${r.dw.toFixed(4)} m`;
+            document.getElementById('s3De').textContent = `${u.de.toFixed(2)} m`;
+            document.getElementById('s3Uvh').textContent = `${(u.Uvh * 100).toFixed(1)} %`;
+
+            const s3ResEl = document.getElementById('s3Residual');
+            s3ResEl.textContent = `${u.residual.toFixed(2)} cm`;
+            s3ResEl.className = u.residual <= r.S_allow
+                ? "text-sm font-bold text-emerald-700 mt-1"
+                : "text-sm font-bold text-rose-600 mt-1";
+
+            // 표준 타설간격별 비교 민감도 분석표 렌더링
+            const spacings = [0.8, 1.0, 1.2, 1.5, 1.8, 2.0];
+            if (!spacings.some(s => Math.abs(s - u.S) < 0.01)) {
+                spacings.push(u.S);
+                spacings.sort((a, b) => a - b);
+            }
+
+            const tbody = document.getElementById('spacingComparisonBody');
+            tbody.innerHTML = spacings.map(sp => {
+                const res = evaluatePbdAtTime(sp, r.t_design, r.simParams);
+                const isSelected = Math.abs(sp - u.S) < 0.01;
+                const isOk = res.residual <= r.S_allow;
+                const rowBg = isSelected ? "bg-indigo-50/70 font-semibold" : "hover:bg-slate-50";
+
+                return `
+                    <tr class="${rowBg} cursor-pointer transition" onclick="document.getElementById('pbdSpacing').value=${sp.toFixed(1)}; calculateAll();">
+                        <td class="py-2 px-3 text-slate-800">
+                            ${sp.toFixed(1)} m ${isSelected ? '<span class="ml-1 text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded">선택</span>' : ''}
+                        </td>
+                        <td class="py-2 px-3 text-right text-slate-600">${res.de.toFixed(2)} m</td>
+                        <td class="py-2 px-3 text-right text-indigo-700 font-medium">${(res.Uvh * 100).toFixed(1)} %</td>
+                        <td class="py-2 px-3 text-right text-slate-600">${res.t90} 일</td>
+                        <td class="py-2 px-3 text-right font-bold ${isOk ? 'text-emerald-700' : 'text-rose-600'}">${res.residual.toFixed(2)} cm</td>
+                        <td class="py-2 px-3 text-center">
+                            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                ${isOk ? 'OK (만족)' : 'NG (초과)'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // 최적 PBD 간격 자동 적용 버튼 핸들러
+        function applyOptimalSpacing() {
+            const r = latestResult;
+            if (r.isPreloadOK) {
+                showToast("선행하중 단독으로도 허용 잔류침하량을 만족합니다.");
+                return;
+            }
+            if (r.optimalSpacing) {
+                document.getElementById('pbdSpacing').value = r.optimalSpacing.S.toFixed(1);
+                calculateAll();
+                showToast(`최적 PBD 타설간격 S = ${r.optimalSpacing.S.toFixed(1)}m가 자동 적용되었습니다.`);
+            } else {
+                document.getElementById('pbdSpacing').value = "0.7";
+                calculateAll();
+                showToast("최소 간격(0.7m)이 적용되었습니다. 방치기간 연장을 추가 검토하세요.");
+            }
+        }
+
+        // 시간-침하량 및 다단계 상재하중 증가 복합 곡선 SVG 렌더링
+        function renderChartSVG() {
+            const container = document.getElementById('chartContainer');
+            const r = latestResult;
+            const width = container.clientWidth || 640;
+            const height = container.clientHeight || 320;
+
+            const padL = 54, padR = 54, padT = 18, padB = 34;
+            const plotW = width - padL - padR;
+
+            // 상단 패널: 상재하중(성토고) 증가 이력 (34% 높이) / 하단 패널: 침하량 곡선 (56% 높이)
+            const topH = Math.floor((height - padT - padB) * 0.34);
+            const gapH = Math.floor((height - padT - padB) * 0.10);
+            const botTop = padT + topH + gapH;
+            const botH = (height - padT - padB) - topH - gapH;
+
+            // X축 최대 시간: 총 공사기간(성토+방치)과 목표 방치기간*1.5 중 큰 값
+            const maxDays = Math.max(360, r.totalConstructionDays + 30, Math.ceil((r.t_design * 1.5) / 30) * 30);
+
+            // 상단 Y축 최대 상재하중 (kPa)
+            const maxLoad = Math.max(50, Math.ceil((r.delta_P_surcharge * 1.2) / 20) * 20);
+            const maxFillH = Math.max(2, Math.ceil(r.Hf + r.Hs + r.H_eq_pavement + 1));
+
+            // 하단 Y축 최대 침하량 (cm)
+            const maxSettle = Math.max(20, Math.ceil((r.Sc_surcharge * 1.15) / 10) * 10);
+
+            const toX = (d) => padL + (d / maxDays) * plotW;
+            const toLoadY = (kpa) => padT + topH - (kpa / maxLoad) * topH; // 상재하중은 위로 증가
+            const toSettleY = (s) => botTop + (s / maxSettle) * botH;      // 침하량은 아래로 증가
+
+            // 1. 상재하중(성토고) 계단식 점증 경로 생성
+            let loadAreaPath = `M ${toX(0).toFixed(1)} ${toLoadY(0).toFixed(1)} `;
+            let loadLinePath = `M ${toX(0).toFixed(1)} ${toLoadY(0).toFixed(1)} `;
+            r.stageSchedule.forEach(st => {
+                loadAreaPath += `L ${toX(st.fillEndDay).toFixed(1)} ${toLoadY(st.cumLoadKpa).toFixed(1)} `;
+                loadAreaPath += `L ${toX(st.restEndDay).toFixed(1)} ${toLoadY(st.cumLoadKpa).toFixed(1)} `;
+                loadLinePath += `L ${toX(st.fillEndDay).toFixed(1)} ${toLoadY(st.cumLoadKpa).toFixed(1)} `;
+                loadLinePath += `L ${toX(st.restEndDay).toFixed(1)} ${toLoadY(st.cumLoadKpa).toFixed(1)} `;
+            });
+            // 마지막 방치기간 이후 끝까지 유지
+            const lastLoad = r.stageSchedule.length > 0 ? r.stageSchedule[r.stageSchedule.length - 1].cumLoadKpa : r.delta_P_surcharge;
+            loadAreaPath += `L ${toX(maxDays).toFixed(1)} ${toLoadY(lastLoad).toFixed(1)} L ${toX(maxDays).toFixed(1)} ${toLoadY(0).toFixed(1)} Z`;
+            loadLinePath += `L ${toX(maxDays).toFixed(1)} ${toLoadY(lastLoad).toFixed(1)}`;
+
+            // 2. 다단계 성토 반영 침하량 곡선 생성 (일별 정밀 샘플링)
+            const steps = 80;
+            let pathPreload = "";
+            let pathPbd = "";
+
+            for (let i = 0; i <= steps; i++) {
+                const d = (maxDays / steps) * i;
+                const pt = r.evalMultiStageAtDay(d);
+                const cmd = (i === 0) ? "M" : "L";
+                pathPreload += `${cmd} ${toX(d).toFixed(1)} ${toSettleY(pt.settlePreload).toFixed(1)} `;
+                pathPbd += `${cmd} ${toX(d).toFixed(1)} ${toSettleY(pt.settlePbd).toFixed(1)} `;
+            }
+
+            // 목표 잔류침하 한계선
+            const targetTotalSettle = r.totalSandImmediate_design + Math.max(0, r.totalClaySc_design - r.S_allow);
+            const targetSettleY = toSettleY(targetTotalSettle);
+
+            // 상단 하중 축 눈금
+            let loadGridHtml = "";
+            for (let i = 0; i <= 2; i++) {
+                const val = (maxLoad / 2) * i;
+                const y = toLoadY(val);
+                loadGridHtml += `
+                    <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />
+                    <text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="9" fill="#0f766e">${val.toFixed(0)}kPa</text>
+                `;
+            }
+
+            // 하단 침하량 축 눈금
+            let settleGridHtml = "";
+            for (let i = 0; i <= 4; i++) {
+                const val = (maxSettle / 4) * i;
+                const y = toSettleY(val);
+                settleGridHtml += `
+                    <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />
+                    <text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="9" fill="#64748b">${val.toFixed(0)}cm</text>
+                `;
+            }
+
+            // X축 시간 눈금 및 단계별 방치종료 수직선
+            let xGridHtml = "";
+            for (let i = 0; i <= 6; i++) {
+                const dayVal = Math.round((maxDays / 6) * i);
+                const x = toX(dayVal);
+                xGridHtml += `
+                    <line x1="${x}" y1="${padT}" x2="${x}" y2="${height - padB}" stroke="#f1f5f9" stroke-width="1" />
+                    <text x="${x}" y="${height - padB + 15}" text-anchor="middle" font-size="10" fill="#64748b">${dayVal}일</text>
+                `;
+            }
+
+            let stageMarkersHtml = "";
+            r.stageSchedule.forEach((st, idx) => {
+                const xEnd = toX(st.restEndDay);
+                const ptEnd = r.evalMultiStageAtDay(st.restEndDay);
+                stageMarkersHtml += `
+                    <line x1="${xEnd}" y1="${padT}" x2="${xEnd}" y2="${height - padB}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2" />
+                    <text x="${xEnd - 3}" y="${padT + 10}" text-anchor="end" font-size="9" font-weight="600" fill="#0f766e">S${idx + 1}완료(${st.restEndDay}일)</text>
+                    <circle cx="${xEnd}" cy="${toSettleY(ptEnd.settlePbd)}" r="3.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.2" />
+                `;
+            });
+
+            container.innerHTML = `
+                <svg width="100%" height="100%" viewBox="0 0 ${width} ${height}" class="overflow-visible">
+                    ${xGridHtml}
+                    ${loadGridHtml}
+                    ${settleGridHtml}
+
+                    <!-- 상단: 상재하중(성토고) 증가 영역 및 라인 -->
+                    <path d="${loadAreaPath}" fill="#14b8a6" fill-opacity="0.16" />
+                    <path d="${loadLinePath}" fill="none" stroke="#0d9488" stroke-width="2" />
+                    <text x="${padL + 6}" y="${padT + 11}" font-size="9.5" font-weight="700" fill="#0f766e">▲ 상재하중 증가 이력 (쌓기속도 및 단계별 방치 반영)</text>
+
+                    <!-- 단계 구분 수직선 및 포인트 -->
+                    ${stageMarkersHtml}
+
+                    <!-- 하단: 목표 요구 침하량 도달 기준선 (가로 점선) -->
+                    <line x1="${padL}" y1="${targetSettleY}" x2="${width - padR}" y2="${targetSettleY}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 3" />
+                    <text x="${width - padR - 4}" y="${targetSettleY - 4}" text-anchor="end" font-size="9.5" font-weight="600" fill="#059669">
+                        목표 도달침하선 (${targetTotalSettle.toFixed(1)}cm 이상 시 잔류≤${r.S_allow}cm)
+                    </text>
+
+                    <!-- 무처리 다단계 침하 곡선 -->
+                    <path d="${pathPreload}" fill="none" stroke="#f43f5e" stroke-width="2" />
+
+                    <!-- PBD 적용 다단계 침하 곡선 -->
+                    <path d="${pathPbd}" fill="none" stroke="#4f46e5" stroke-width="2.8" />
+                </svg>
+            `;
+        }
+
+        // 단계별 압밀 진도 요약 미니 테이블 업데이트
+        function updateStageSummaryTable() {
+            const r = latestResult;
+            const tbody = document.getElementById('stageSummaryTableBody');
+            if (!tbody) return;
+
+            tbody.innerHTML = r.stageSchedule.map(st => {
+                const pt = r.evalMultiStageAtDay(st.restEndDay);
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-1.5 px-2.5 font-semibold text-slate-800">${st.name}</td>
+                        <td class="py-1.5 px-2.5 text-right text-slate-600">${st.targetHeight.toFixed(1)} m</td>
+                        <td class="py-1.5 px-2.5 text-right text-teal-800 font-medium">${st.cumLoadKpa.toFixed(1)} kPa</td>
+                        <td class="py-1.5 px-2.5 text-right text-slate-600">${st.fillDays}일 / ${st.restDays}일</td>
+                        <td class="py-1.5 px-2.5 text-right font-semibold text-slate-800">${st.restEndDay} 일차</td>
+                        <td class="py-1.5 px-2.5 text-right font-bold text-indigo-700">${pt.settlePbd.toFixed(2)} cm</td>
+                        <td class="py-1.5 px-2.5 text-right font-medium text-rose-600">${pt.settlePreload.toFixed(2)} cm</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // 계산 요약 텍스트 클립보드 복사 (iFrame 호환 execCommand 방식 사용)
+        function copySummaryToClipboard() {
+            const r = latestResult;
+            const patternText = document.getElementById('pbdPattern').value === 'square' ? '정방형' : '정삼각형';
+            const layerLines = r.layerResults.map(l => 
+                `   - ${l.name} (${l.type === 'sand' ? '사질토' : '점성토'}, ${l.thickness}m): 계획 ${l.s_design.toFixed(2)}cm / 선행재하 ${l.s_surcharge.toFixed(2)}cm`
+            ).join('\n');
+
+            const summaryText = 
+`[도로공사 연약지반 압밀침하 및 PBD 설계 검토 결과]
+1. 성토 및 포장하중: 계획성토 ${r.Hf}m, 여유성토 ${r.Hs}m, 포장두께 ${r.Hp}m(성토환산 ${r.H_eq_pavement.toFixed(2)}m), 방치기간 ${r.t_design}일
+2. 다층 지반 침하량 산정 결과 (총 계획침하 ${r.Sc_design.toFixed(2)} cm = 사질토 즉시 ${r.totalSandImmediate_design.toFixed(2)}cm + 점성토 압밀 ${r.totalClaySc_design.toFixed(2)}cm):
+${layerLines}
+3. 1단계 [선행하중 단독]: 점성토 압밀도 ${(r.Uv_preload * 100).toFixed(1)}%, 잔류침하 ${r.residual_preload.toFixed(2)} cm -> ${r.isPreloadOK ? '만족(OK)' : '불만족(NG, PBD 필요)'}
+4. 2단계 [PBD 연직배수 적용 (${patternText} S=${r.userPbdRes.S.toFixed(1)}m)]: 
+   - 방치기간 합성압밀도: ${(r.userPbdRes.Uvh * 100).toFixed(1)}%
+   - 공용 후 잔류침하량: ${r.userPbdRes.residual.toFixed(2)} cm -> ${r.isUserPbdOK ? '기준 만족(OK)' : '기준 초과(NG)'}
+   - U=90% 도달 소요일수: ${r.userPbdRes.t90}일`;
+
+            const textArea = document.createElement("textarea");
+            textArea.value = summaryText;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast("다층지반 설계 계산 요약서가 클립보드에 복사되었습니다.");
+            } catch (err) {
+                showToast("복사 중 오류가 발생했습니다.");
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // A4 정식 설계 계산서 HTML 콘텐츠 빌더
+        function buildA4ReportHtml() {
+            const r = latestResult;
+            const todayStr = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' });
+            const patternText = document.getElementById('pbdPattern').value === 'square' ? '정방형 배열 (de = 1.128S)' : '정삼각형 배열 (de = 1.050S)';
+            const pbdDims = document.getElementById('pbdSize').value.split(',');
+            const chartSvg = document.getElementById('chartContainer').innerHTML;
+
+            const stageRows = r.stageSchedule.map(st => {
+                const pt = r.evalMultiStageAtDay(st.restEndDay);
+                return `
+                    <tr>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:center;">${st.name}</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${st.targetHeight.toFixed(2)} m</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${st.cumLoadKpa.toFixed(1)} kPa</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${st.fillDays} 일</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${st.restDays} 일</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${st.restEndDay} 일차</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right; font-weight:bold;">${pt.settlePbd.toFixed(2)} cm</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${pt.settlePreload.toFixed(2)} cm</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const layerRows = r.layerResults.map(l => `
+                <tr>
+                    <td style="border:1px solid #cbd5e1; padding:5px 8px;">${l.name} (${l.type === 'sand' ? '사질토' : '점성토'})</td>
+                    <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${l.thickness.toFixed(1)} m (${l.topD.toFixed(1)}~${l.botD.toFixed(1)})</td>
+                    <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${l.gammaSat.toFixed(1)}</td>
+                    <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${l.sigma_v0_mid.toFixed(1)}</td>
+                    <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${l.type === 'clay' ? l.Pc.toFixed(1) + ' (OCR ' + l.ocr.toFixed(2) + ')' : 'Es=' + l.Es.toLocaleString()}</td>
+                    <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right; font-weight:bold;">${l.s_design.toFixed(2)} cm</td>
+                    <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${l.s_surcharge.toFixed(2)} cm</td>
+                </tr>
+            `).join('');
+
+            const spacingRows = [0.8, 1.0, 1.2, 1.5, 1.8, 2.0].map(sp => {
+                const res = evaluatePbdAtTime(sp, r.t_design, r.simParams);
+                const isOk = res.residual <= r.S_allow;
+                const isSel = Math.abs(sp - r.userPbdRes.S) < 0.01;
+                return `
+                    <tr style="${isSel ? 'background:#eef2ff; font-weight:bold;' : ''}">
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:center;">${sp.toFixed(1)} m ${isSel ? '(적용)' : ''}</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${res.de.toFixed(2)} m</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${(res.Uvh * 100).toFixed(1)} %</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${res.t90} 일</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${res.residual.toFixed(2)} cm</td>
+                        <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:center; color:${isOk ? '#047857' : '#be123c'}; font-weight:bold;">${isOk ? 'OK (만족)' : 'NG (초과)'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <div style="border-bottom:2px solid #0f172a; padding-bottom:12px; display:flex; justify-content:space-between; align-items:flex-end;">
+                    <div>
+                        <div style="font-size:11px; color:#475569; font-weight:bold;">KDS 11 30 00 / 한국도로공사 연약지반 설계기준</div>
+                        <h1 style="font-size:20px; font-weight:800; margin:4px 0 0 0; color:#0f172a;">연약지반 압밀침하 및 PBD 연직배수 설계 계산서</h1>
+                    </div>
+                    <div style="text-align:right; font-size:11px; color:#475569;">
+                        <div>작성일자: ${todayStr}</div>
+                        <div>허용 잔류침하량 기준: <strong>${r.S_allow.toFixed(1)} cm</strong></div>
+                    </div>
+                </div>
+
+                <!-- 1. 설계 조건 요약 -->
+                <div>
+                    <h2 style="font-size:13px; font-weight:700; background:#f1f5f9; padding:6px 10px; border-left:4px solid #2563eb; margin-bottom:8px;">1. 성토 및 도로 포장 하중 조건</h2>
+                    <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                        <tr>
+                            <th style="border:1px solid #cbd5e1; background:#f8fafc; padding:5px 8px; width:22%; text-align:left;">계획 성토고 (Hf)</th>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; width:28%;">${r.Hf.toFixed(2)} m (γf = ${document.getElementById('embankmentGamma').value} kN/m³)</td>
+                            <th style="border:1px solid #cbd5e1; background:#f8fafc; padding:5px 8px; width:22%; text-align:left;">여유 성토고 (Hs)</th>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; width:28%;">${r.Hs.toFixed(2)} m</td>
+                        </tr>
+                        <tr>
+                            <th style="border:1px solid #cbd5e1; background:#f8fafc; padding:5px 8px; text-align:left;">도로 포장 두께 (Hp)</th>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px;">${r.Hp.toFixed(2)} m (γp = ${r.gamma_p.toFixed(1)} kN/m³)</td>
+                            <th style="border:1px solid #cbd5e1; background:#f8fafc; padding:5px 8px; text-align:left;">포장 성토환산고 (Heq,p)</th>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px;"><strong>${r.H_eq_pavement.toFixed(2)} m</strong> (${r.qp.toFixed(1)} kPa)</td>
+                        </tr>
+                        <tr>
+                            <th style="border:1px solid #cbd5e1; background:#f8fafc; padding:5px 8px; text-align:left;">계획 / 선행 상재하중</th>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px;">계획 ${r.delta_P_design.toFixed(1)} kPa / 선행 ${r.delta_P_surcharge.toFixed(1)} kPa</td>
+                            <th style="border:1px solid #cbd5e1; background:#f8fafc; padding:5px 8px; text-align:left;">목표 방치기간 / 배수조건</th>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px;">${r.t_design} 일 / ${r.drainCond === 2 ? '양면배수' : '단면배수'}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- 2. 지층별 침하량 산정 결과 -->
+                <div>
+                    <h2 style="font-size:13px; font-weight:700; background:#f1f5f9; padding:6px 10px; border-left:4px solid #2563eb; margin-bottom:8px;">2. 다층 지반 주상도 및 지층별 침하량 산정 내역</h2>
+                    <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                        <thead>
+                            <tr style="background:#f8fafc;">
+                                <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:left;">지층명</th>
+                                <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">층후 (심도)</th>
+                                <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">γsat (kN/m³)</th>
+                                <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">σ'v0 (kPa)</th>
+                                <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">압밀/탄성정수</th>
+                                <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">계획침하량</th>
+                                <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">선행재하침하</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${layerRows}
+                            <tr style="background:#f1f5f9; font-weight:bold;">
+                                <td colspan="5" style="border:1px solid #cbd5e1; padding:5px 8px;">합 계 (사질토 즉시 ${r.totalSandImmediate_design.toFixed(2)}cm + 점성토 압밀 ${r.totalClaySc_design.toFixed(2)}cm)</td>
+                                <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right; color:#1d4ed8;">${r.Sc_design.toFixed(2)} cm</td>
+                                <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${r.Sc_surcharge.toFixed(2)} cm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 3. 공법별 비교 검토 -->
+                <div>
+                    <h2 style="font-size:13px; font-weight:700; background:#f1f5f9; padding:6px 10px; border-left:4px solid #4f46e5; margin-bottom:8px;">3. 선행하중 단독 및 PBD 연직배수공법 검토 결과</h2>
+                    <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:8px;">
+                        <tr style="background:#f8fafc;">
+                            <th style="border:1px solid #cbd5e1; padding:5px 8px;">검토 구분</th>
+                            <th style="border:1px solid #cbd5e1; padding:5px 8px;">적용 제원</th>
+                            <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">목표기간 압밀도</th>
+                            <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">공용 후 잔류침하</th>
+                            <th style="border:1px solid #cbd5e1; padding:5px 8px; text-align:center;">기준(≤${r.S_allow}cm) 판정</th>
+                        </tr>
+                        <tr>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; font-weight:bold;">1단계: 선행하중 단독</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px;">여유성토 ${r.Hs.toFixed(1)}m, 방치 ${r.t_design}일 (무처리)</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${(r.Uv_preload * 100).toFixed(1)} %</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right; font-weight:bold;">${r.residual_preload.toFixed(2)} cm</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:center; font-weight:bold; color:${r.isPreloadOK ? '#047857' : '#be123c'};">${r.isPreloadOK ? '만족 (OK)' : '불만족 (NG)'}</td>
+                        </tr>
+                        <tr style="background:#eef2ff;">
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; font-weight:bold;">2단계: PBD 공법 적용</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px;">${pbdDims[0]}×${pbdDims[1]}mm, ${patternText}, S=${r.userPbdRes.S.toFixed(1)}m</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right;">${(r.userPbdRes.Uvh * 100).toFixed(1)} %</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right; font-weight:bold;">${r.userPbdRes.residual.toFixed(2)} cm</td>
+                            <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:center; font-weight:bold; color:${r.isUserPbdOK ? '#047857' : '#be123c'};">${r.isUserPbdOK ? '만족 (OK)' : '불만족 (NG)'}</td>
+                        </tr>
+                    </table>
+
+                    <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                        <thead>
+                            <tr style="background:#f8fafc;">
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px;">PBD 간격(S)</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">영향원(de)</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">합성압밀도(Uvh)</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">U=90% 소요일</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">잔류침하량</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:center;">판정</th>
+                            </tr>
+                        </thead>
+                        <tbody>${spacingRows}</tbody>
+                    </table>
+                </div>
+
+                <!-- 4. 다단계 성토 공정 및 시간-침하량 곡선 -->
+                <div>
+                    <h2 style="font-size:13px; font-weight:700; background:#f1f5f9; padding:6px 10px; border-left:4px solid #0d9488; margin-bottom:8px;">4. 다단계 성토 쌓기속도 및 단계별 압밀 진도</h2>
+                    <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:10px;">
+                        <thead>
+                            <tr style="background:#f8fafc;">
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px;">시공 단계</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">누적성토고</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">상재하중</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">성토일수</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">방치일수</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">완료시점</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">PBD 침하</th>
+                                <th style="border:1px solid #cbd5e1; padding:4px 8px; text-align:right;">무처리 침하</th>
+                            </tr>
+                        </thead>
+                        <tbody>${stageRows}</tbody>
+                    </table>
+                    <div style="border:1px solid #cbd5e1; padding:10px; border-radius:6px; height:250px;">
+                        ${chartSvg}
+                    </div>
+                </div>
+            </div>
+        `;
+        }
+
+        // 보고서 인쇄 모달 열기
+        function openPrintReportModal() {
+            document.getElementById('printReportContent').innerHTML = buildA4ReportHtml();
+            document.getElementById('printReportModal').classList.remove('hidden');
+        }
+
+        // 보고서 인쇄 모달 닫기
+        function closePrintReportModal() {
+            document.getElementById('printReportModal').classList.add('hidden');
+        }
+
+        // 인쇄 실행 (새 창 인쇄 시도 + 현재 창 window.print 폴백)
+        function executeDirectPrint() {
+            const reportHtml = buildA4ReportHtml();
+            try {
+                const printWin = window.open('', '_blank', 'width=900,height=1000');
+                if (printWin) {
+                    printWin.document.open();
+                    printWin.document.write(`
+                        <!DOCTYPE html>
+                        <html lang="ko">
+                        <head>
+                            <meta charset="UTF-8">
+                            <title>연약지반 압밀침하 및 PBD 설계 계산서</title>
+                            <style>
+                                body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; margin: 15mm; color: #0f172a; }
+                                @page { size: A4 portrait; margin: 12mm; }
+                            </style>
+                        </head>
+                        <body>
+                            ${reportHtml}
+                            <script>
+                                window.onload = function() {
+                                    setTimeout(function() { window.print(); }, 250);
+                                };
+                            <\/script>
+                        </body>
+                        </html>
+                    `);
+                    printWin.document.close();
+                    return;
+                }
+            } catch (e) {
+                // 팝업 차단 시 폴백 진행
+            }
+            window.print();
+            showToast("인쇄 대화상자가 열리지 않으면 '인쇄용 HTML 다운로드'를 이용해주세요.");
+        }
+
+        // iFrame 환경에서도 100% 작동하는 인쇄용 HTML 보고서 다운로드
+        function downloadReportHtml() {
+            const reportHtml = buildA4ReportHtml();
+            const fullDoc = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>도로공사_연약지반_압밀침하_PBD_설계계산서</title>
+<style>
+    body { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; max-width: 210mm; margin: 0 auto; padding: 15mm; color: #0f172a; }
+    @media print { body { padding: 0; } @page { size: A4 portrait; margin: 12mm; } }
+</style>
+</head>
+<body onload="window.print()">
+${reportHtml}
+</body>
+</html>`;
+            const blob = new Blob([fullDoc], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `연약지반_압밀침하_PBD_설계계산서_${new Date().toISOString().slice(0, 10)}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("인쇄용 A4 설계 계산서 파일이 다운로드되었습니다. 열면 즉시 인쇄창이 실행됩니다.");
+        }
+
+        // 창 크기 변경 시 차트 반응형 리렌더링
+        window.addEventListener('resize', () => {
+// ... existing code ... -->
