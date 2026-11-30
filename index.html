@@ -186,21 +186,21 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">계획 성토고 ($H_f$)</label>
                             <div class="relative">
-                                <input type="number" id="embankmentHeight" value="5.0" step="0.1" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="embankmentHeight" value="5.0" step="0.1" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">성토재 단위중량 ($\gamma_f$)</label>
                             <div class="relative">
-                                <input type="number" id="embankmentGamma" value="19.0" step="0.5" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="embankmentGamma" value="19.0" step="0.5" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">kN/m³</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">여유성토고 (Surcharge, $H_s$)</label>
                             <div class="relative">
-                                <input type="number" id="surchargeHeight" value="1.0" step="0.1" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="surchargeHeight" value="1.0" step="0.1" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
                             </div>
                         </div>
@@ -234,14 +234,14 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">목표 방치기간 ($t_{design}$)</label>
                             <div class="relative">
-                                <input type="number" id="targetDays" value="180" step="10" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="targetDays" value="180" step="10" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">일</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">허용 잔류침하량 ($S_{allow}$)</label>
                             <div class="relative">
-                                <input type="number" id="allowableResidual" value="10.0" step="0.5" oninput="calculateAll()" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-lg font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <input type="number" id="allowableResidual" value="10.0" step="0.5" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-lg font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
                                 <span class="absolute right-3 top-2 text-xs text-amber-600">cm</span>
                             </div>
                         </div>
@@ -301,13 +301,13 @@
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">지하수위 심도 ($G.W.L$)</label>
                                 <div class="relative">
-                                    <input type="number" id="waterTableDepth" value="1.0" step="0.1" oninput="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="number" id="waterTableDepth" value="1.0" step="0.1" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                     <span class="absolute right-3 top-2 text-xs text-slate-400">GL-m</span>
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">전체 배수조건 (연직배수)</label>
-                                <select id="drainageCondition" onchange="calculateAll()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs">
+                                <select id="drainageCondition" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs">
                                     <option value="2" selected>양면배수 (상·하부 투수층)</option>
                                     <option value="1">단면배수 (하부 불투수 기반암)</option>
                                 </select>
@@ -331,7 +331,7 @@
                     <div class="p-5 grid grid-cols-2 gap-4 text-sm">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">PBD 배수재 규격 ($a \times b$)</label>
-                            <select id="pbdSize" onchange="calculateAll()" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                            <select id="pbdSize" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
                                 <option value="100,4" selected>100 mm × 4.0 mm (표준형)</option>
                                 <option value="100,3">100 mm × 3.0 mm (박형)</option>
                                 <option value="100,5">100 mm × 5.0 mm (고통수능)</option>
@@ -339,7 +339,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">타설 배열 방식</label>
-                            <select id="pbdPattern" onchange="calculateAll()" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                            <select id="pbdPattern" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
                                 <option value="square" selected>정방형 배열 ($d_e = 1.128 S$)</option>
                                 <option value="triangle">정삼각형 배열 ($d_e = 1.050 S$)</option>
                             </select>
@@ -347,14 +347,14 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">검토 타설 간격 ($S$)</label>
                             <div class="relative">
-                                <input type="number" id="pbdSpacing" value="1.2" step="0.1" min="0.6" max="3.0" oninput="calculateAll()" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-bold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input type="number" id="pbdSpacing" value="1.2" step="0.1" min="0.6" max="3.0" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-bold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">교란(Smear) 저감계수 ($\eta$)</label>
                             <div class="relative">
-                                <input type="number" id="smearFactor" value="0.75" step="0.05" min="0.3" max="1.0" oninput="calculateAll()" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input type="number" id="smearFactor" value="0.75" step="0.05" min="0.3" max="1.0" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">무차원</span>
                             </div>
                         </div>
@@ -566,16 +566,17 @@
         let nextLayerId = 4;
         let nextStageId = 3;
         let lastCalculationResult = null;
+        let toastTimer = null;
 
-        // 사용자 알림 메시지 표시 (alert 대체)
         function showToast(msg) {
-            const el = document.getElementById('toastBanner');
-            el.textContent = msg;
-            el.classList.remove('hidden');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => {
-                el.classList.add('hidden');
-            }, 2600);
+            const banner = document.getElementById('toastBanner');
+            if (!banner) return;
+            banner.textContent = msg;
+            banner.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3000);
         }
 
         function resetToDefault() {
@@ -599,7 +600,7 @@
             embankmentStages = JSON.parse(JSON.stringify(DEFAULT_STAGES));
             nextLayerId = 4;
             nextStageId = 3;
-            calculateAll();
+            calculateAll(true);
             showToast('표준 설계 예제로 초기화되었습니다.');
         }
 
@@ -610,12 +611,12 @@
                 document.getElementById('pavementThickness').value = h;
                 document.getElementById('pavementGamma').value = g;
             }
-            calculateAll();
+            calculateAll(false);
         }
 
         function onPavementCustomInput() {
             document.getElementById('pavementPreset').value = 'custom';
-            calculateAll();
+            calculateAll(false);
         }
 
         function addEmbankmentStage() {
@@ -628,13 +629,13 @@
                 fillDays: Math.max(1, Math.round(h / rate)),
                 waitDays: 30
             });
-            calculateAll();
+            calculateAll(true);
         }
 
         function removeEmbankmentStage(id) {
             if (embankmentStages.length <= 1) return;
             embankmentStages = embankmentStages.filter(s => s.id !== id);
-            calculateAll();
+            calculateAll(true);
         }
 
         function updateStageField(id, field, val) {
@@ -642,15 +643,18 @@
             if (!stage) return;
             if (field === 'name') {
                 stage.name = val;
+                calculateAll(false);
             } else {
                 const num = parseFloat(val);
                 stage[field] = isNaN(num) ? 0 : Math.max(0, num);
                 if (field === 'height') {
                     const rate = Math.max(0.01, parseFloat(document.getElementById('fillRate').value) || 0.05);
                     stage.fillDays = Math.max(1, Math.round(stage.height / rate));
+                    const fillInput = document.getElementById(`stage-fill-${id}`);
+                    if (fillInput) fillInput.value = stage.fillDays;
                 }
+                calculateAll(false);
             }
-            calculateAll();
         }
 
         function syncStageDurationsFromRate() {
@@ -658,7 +662,7 @@
             embankmentStages.forEach(st => {
                 st.fillDays = Math.max(1, Math.round((st.height || 0) / rate));
             });
-            calculateAll();
+            calculateAll(true);
         }
 
         function addSoilLayer(type) {
@@ -697,27 +701,77 @@
                     Es: 5500
                 });
             }
-            calculateAll();
+            calculateAll(true);
         }
 
         function removeSoilLayer(id) {
             if (soilLayers.length <= 1) return;
             soilLayers = soilLayers.filter(l => l.id !== id);
-            calculateAll();
+            calculateAll(true);
         }
 
         function updateLayerField(id, field, val) {
-            const layer = soilLayers.find(l => l.id === id);
-            if (!layer) return;
+            const layerIndex = soilLayers.findIndex(l => l.id === id);
+            if (layerIndex === -1) return;
+            const layer = soilLayers[layerIndex];
+
             if (field === 'name') {
                 layer.name = val;
+                calculateAll(false);
             } else if (field === 'type') {
+                const prevType = layer.type;
                 layer.type = val;
+
+                // 토질 유형 변경 시 기존 기본 제목 패턴을 새 유형에 맞춰 자동 갱신
+                if (prevType !== val) {
+                    if (val === 'clay') {
+                        if (layer.name.includes('사질토') || layer.name.includes('SM') || layer.name.includes('SP')) {
+                            layer.name = layer.name
+                                .replace('사질토층', '점성토층')
+                                .replace('사질토', '점성토')
+                                .replace(/\(SM[^)]*\)/g, '(CL)')
+                                .replace(/\(SP[^)]*\)/g, '(CL)');
+                        }
+                        if (!layer.Cc || layer.Cc <= 0.15) layer.Cc = 0.40;
+                        if (!layer.Cr || layer.Cr <= 0.03) layer.Cr = 0.08;
+                        if (!layer.e0 || layer.e0 < 0.8) layer.e0 = 1.20;
+                        if (!layer.cv || layer.cv >= 0.1) layer.cv = 0.032;
+                        if (!layer.ch || layer.ch >= 0.2) layer.ch = 0.064;
+                    } else {
+                        if (layer.name.includes('점성토') || layer.name.includes('점토') || layer.name.includes('CL') || layer.name.includes('CH')) {
+                            layer.name = layer.name
+                                .replace('점성토층', '사질토층')
+                                .replace('점토층', '사질토층')
+                                .replace('점성토', '사질토')
+                                .replace('점토', '사질토')
+                                .replace(/\(CL[^)]*\)/g, '(SM)')
+                                .replace(/\(CH[^)]*\)/g, '(SM)');
+                        }
+                        if (!layer.Es || layer.Es < 8000) layer.Es = 16000;
+                    }
+                }
+                calculateAll(true);
             } else {
                 const num = parseFloat(val);
                 layer[field] = isNaN(num) ? 0 : num;
+                if (field === 'thickness') {
+                    updateLayerDepthLabels();
+                }
+                calculateAll(false);
             }
-            calculateAll();
+        }
+
+        function updateLayerDepthLabels() {
+            let currentDepth = 0;
+            soilLayers.forEach(layer => {
+                const topZ = currentDepth;
+                const botZ = currentDepth + Math.max(0, layer.thickness || 0);
+                currentDepth = botZ;
+                const badge = document.getElementById(`layer-depth-${layer.id}`);
+                if (badge) {
+                    badge.textContent = `GL-${topZ.toFixed(1)}~${botZ.toFixed(1)}m`;
+                }
+            });
         }
 
         function renderStageInputs() {
@@ -725,7 +779,7 @@
             container.innerHTML = embankmentStages.map((st) => `
                 <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <input type="text" value="${st.name}" onchange="updateStageField(${st.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-teal-500 focus:outline-none w-36">
+                        <input type="text" value="${st.name}" oninput="updateStageField(${st.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-teal-500 focus:outline-none w-40">
                         ${embankmentStages.length > 1 ? `<button onclick="removeEmbankmentStage(${st.id})" class="no-print text-[11px] text-rose-600 hover:text-rose-800 font-semibold">삭제</button>` : `<span class="text-[10px] text-slate-400">최소 1단계</span>`}
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-xs">
@@ -735,7 +789,7 @@
                         </div>
                         <div>
                             <label class="block text-[10px] text-slate-500">성토기간 (일)</label>
-                            <input type="number" value="${st.fillDays}" step="1" min="0" oninput="updateStageField(${st.id}, 'fillDays', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                            <input id="stage-fill-${st.id}" type="number" value="${st.fillDays}" step="1" min="0" oninput="updateStageField(${st.id}, 'fillDays', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                         </div>
                         <div>
                             <label class="block text-[10px] text-slate-500">방치기간 (일)</label>
@@ -763,8 +817,8 @@
                                 <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isClay ? 'bg-blue-600 text-white' : 'bg-amber-600 text-white'}">
                                     ${isClay ? '점성토(압밀)' : '사질토(즉시)'}
                                 </span>
-                                <input type="text" value="${layer.name}" onchange="updateLayerField(${layer.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none w-36">
-                                <span class="text-[11px] text-slate-500 font-mono">GL-${topZ.toFixed(1)}~${botZ.toFixed(1)}m</span>
+                                <input type="text" value="${layer.name}" oninput="updateLayerField(${layer.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none w-36">
+                                <span id="layer-depth-${layer.id}" class="text-[11px] text-slate-500 font-mono">GL-${topZ.toFixed(1)}~${botZ.toFixed(1)}m</span>
                             </div>
                             <div class="flex items-center gap-2">
                                 <select onchange="updateLayerField(${layer.id}, 'type', this.value)" class="text-[11px] px-2 py-0.5 bg-white border border-slate-300 rounded font-semibold">
@@ -826,7 +880,7 @@
                                     <input type="number" value="${layer.Es}" step="500" min="500" oninput="updateLayerField(${layer.id}, 'Es', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                                 </div>
                                 <div class="flex items-end text-[11px] text-amber-800 pb-1">
-                                    사질토층은 하중 재하 시 즉시침하($\Delta \sigma_v \cdot H / E_s$)로 산정
+                                    사질토층은 하중 재하 시 즉시침하($\\Delta \\sigma_v \\cdot H / E_s$)로 산정
                                 </div>
                             </div>
                         `}
@@ -835,7 +889,7 @@
             }).join('');
         }
 
-        // Terzaghi 1차원 압밀도 Tv -> Uv 근사식 및 이분법 역산
+        // Terzaghi 1차원 압밀도 Uv -> Tv 근사식
         function calcTvFromUv(uv) {
             const u = Math.min(0.99, Math.max(0.001, uv));
             if (u <= 0.60) {
@@ -882,7 +936,7 @@
             };
         }
 
-        // 점성토 1차 압밀침하량 산정
+        // 점성토 1차 압밀침하량 산정 (정규/과압밀 구분)
         function calcClaySettlement(thickness, e0, Cc, Cr, sigma0, pc, deltaSigma) {
             if (thickness <= 0 || deltaSigma <= 0) return 0;
             const s0 = Math.max(1, sigma0);
@@ -903,169 +957,172 @@
             return sc * 100;
         }
 
-        function calculateAll() {
-            const Hf = Math.max(0, parseFloat(document.getElementById('embankmentHeight').value) || 0);
-            const gammaF = Math.max(10, parseFloat(document.getElementById('embankmentGamma').value) || 19.0);
-            const Hs = Math.max(0, parseFloat(document.getElementById('surchargeHeight').value) || 0);
-            const Hp = Math.max(0, parseFloat(document.getElementById('pavementThickness').value) || 0);
-            const gammaP = Math.max(10, parseFloat(document.getElementById('pavementGamma').value) || 23.5);
-            const targetDays = Math.max(1, parseFloat(document.getElementById('targetDays').value) || 180);
-            const allowResidual = Math.max(0.5, parseFloat(document.getElementById('allowableResidual').value) || 10.0);
-            const gwl = Math.max(0, parseFloat(document.getElementById('waterTableDepth').value) || 0);
-            const drainDir = parseInt(document.getElementById('drainageCondition').value, 10) || 2;
+        function calculateAll(rebuildInputs = true) {
+            try {
+                const Hf = Math.max(0, parseFloat(document.getElementById('embankmentHeight').value) || 0);
+                const gammaF = Math.max(10, parseFloat(document.getElementById('embankmentGamma').value) || 19.0);
+                const Hs = Math.max(0, parseFloat(document.getElementById('surchargeHeight').value) || 0);
+                const Hp = Math.max(0, parseFloat(document.getElementById('pavementThickness').value) || 0);
+                const gammaP = Math.max(10, parseFloat(document.getElementById('pavementGamma').value) || 23.5);
+                const targetDays = Math.max(1, parseFloat(document.getElementById('targetDays').value) || 180);
+                const allowResidual = Math.max(0.5, parseFloat(document.getElementById('allowableResidual').value) || 10.0);
+                const gwl = Math.max(0, parseFloat(document.getElementById('waterTableDepth').value) || 0);
+                const drainDir = parseInt(document.getElementById('drainageCondition').value, 10) || 2;
 
-            const [pbdW, pbdT] = document.getElementById('pbdSize').value.split(',').map(Number);
-            const pbdPattern = document.getElementById('pbdPattern').value;
-            const pbdSpacing = Math.max(0.5, parseFloat(document.getElementById('pbdSpacing').value) || 1.2);
-            const smearEta = Math.max(0.2, Math.min(1.0, parseFloat(document.getElementById('smearFactor').value) || 0.75));
+                const [pbdW, pbdT] = document.getElementById('pbdSize').value.split(',').map(Number);
+                const pbdPattern = document.getElementById('pbdPattern').value;
+                const pbdSpacing = Math.max(0.5, parseFloat(document.getElementById('pbdSpacing').value) || 1.2);
+                const smearEta = Math.max(0.2, Math.min(1.0, parseFloat(document.getElementById('smearFactor').value) || 0.75));
 
-            const pavementLoadKpa = Hp * gammaP;
-            const pavementEqHeight = pavementLoadKpa / gammaF;
-            document.getElementById('pavementEqDisplay').textContent =
-                `${pavementEqHeight.toFixed(2)} m (${pavementLoadKpa.toFixed(2)} kPa)`;
+                const pavementLoadKpa = Hp * gammaP;
+                const pavementEqHeight = pavementLoadKpa / gammaF;
+                document.getElementById('pavementEqDisplay').textContent =
+                    `${pavementEqHeight.toFixed(2)} m (${pavementLoadKpa.toFixed(2)} kPa)`;
 
-            const totalDesignH = Hf + pavementEqHeight;
-            const totalDesignLoadKpa = totalDesignH * gammaF;
+                const totalDesignH = Hf + pavementEqHeight;
+                const totalDesignLoadKpa = totalDesignH * gammaF;
 
-            const totalPreloadH = Hf + Hs;
-            const totalPreloadLoadKpa = totalPreloadH * gammaF;
+                const totalPreloadH = Hf + Hs;
+                const totalPreloadLoadKpa = totalPreloadH * gammaF;
 
-            let totalFillDays = 0;
-            let weightedFillCorrectionDays = 0;
-            let totalStageH = 0;
+                let totalFillDays = 0;
+                let weightedFillCorrectionDays = 0;
+                let totalStageH = 0;
 
-            embankmentStages.forEach(st => {
-                const h = Math.max(0, st.height || 0);
-                const fDays = Math.max(0, st.fillDays || 0);
-                totalFillDays += fDays;
-                totalStageH += h;
-                weightedFillCorrectionDays += h * (0.5 * fDays);
-            });
+                embankmentStages.forEach(st => {
+                    const h = Math.max(0, st.height || 0);
+                    const fDays = Math.max(0, st.fillDays || 0);
+                    totalFillDays += fDays;
+                    totalStageH += h;
+                    weightedFillCorrectionDays += h * (0.5 * fDays);
+                });
 
-            const avgFillCorrection = totalStageH > 0 ? (weightedFillCorrectionDays / totalStageH) : 0;
-            const effectiveTimeDays = Math.max(1, targetDays + avgFillCorrection);
+                const avgFillCorrection = totalStageH > 0 ? (weightedFillCorrectionDays / totalStageH) : 0;
+                const effectiveTimeDays = Math.max(1, targetDays + avgFillCorrection);
 
-            document.getElementById('totalConstructionDaysDisplay').textContent =
-                `성토 ${totalFillDays}일 + 방치 ${targetDays}일 = ${totalFillDays + targetDays}일`;
+                document.getElementById('totalConstructionDaysDisplay').textContent =
+                    `성토 ${totalFillDays}일 + 방치 ${targetDays}일 = ${totalFillDays + targetDays}일`;
 
-            let runningZ = 0;
-            let totalDesignSettlementCm = 0;
-            let totalPreloadSettlementCm = 0;
-            let totalClayThickness = 0;
-            let weightedCvSum = 0;
-            let weightedChSum = 0;
-            let clayWeightSum = 0;
+                let runningZ = 0;
+                let totalDesignSettlementCm = 0;
+                let totalPreloadSettlementCm = 0;
+                let totalClayThickness = 0;
+                let weightedCvSum = 0;
+                let weightedChSum = 0;
+                let clayWeightSum = 0;
 
-            const layerResults = soilLayers.map(layer => {
-                const H = Math.max(0.1, layer.thickness || 0);
-                const topZ = runningZ;
-                const botZ = runningZ + H;
-                const midZ = (topZ + botZ) / 2;
+                const layerResults = soilLayers.map(layer => {
+                    const H = Math.max(0.1, layer.thickness || 0);
+                    const topZ = runningZ;
+                    const botZ = runningZ + H;
+                    const midZ = (topZ + botZ) / 2;
 
-                let sigmaV0 = 0;
-                let zCursor = 0;
-                for (const l of soilLayers) {
-                    const lH = Math.max(0.1, l.thickness || 0);
-                    const lTop = zCursor;
-                    const lBot = zCursor + lH;
-                    const calcEnd = Math.min(midZ, lBot);
-                    if (calcEnd > lTop) {
-                        const segH = calcEnd - lTop;
-                        const drySeg = Math.max(0, Math.min(calcEnd, gwl) - lTop);
-                        const subSeg = Math.max(0, segH - drySeg);
-                        const gammaSub = Math.max(5, (l.gammaSat || 17) - 9.81);
-                        sigmaV0 += drySeg * (l.gammaWet || 16.5) + subSeg * gammaSub;
+                    let sigmaV0 = 0;
+                    let zCursor = 0;
+                    for (const l of soilLayers) {
+                        const lH = Math.max(0.1, l.thickness || 0);
+                        const lTop = zCursor;
+                        const lBot = zCursor + lH;
+                        const calcEnd = Math.min(midZ, lBot);
+                        if (calcEnd > lTop) {
+                            const segH = calcEnd - lTop;
+                            const drySeg = Math.max(0, Math.min(calcEnd, gwl) - lTop);
+                            const subSeg = Math.max(0, segH - drySeg);
+                            const gammaSub = Math.max(5, (l.gammaSat || 17) - 9.81);
+                            sigmaV0 += drySeg * (l.gammaWet || 16.5) + subSeg * gammaSub;
+                        }
+                        zCursor = lBot;
+                        if (zCursor >= midZ) break;
                     }
-                    zCursor = lBot;
-                    if (zCursor >= midZ) break;
+                    sigmaV0 = Math.max(2.0, sigmaV0);
+
+                    let sDesign = 0;
+                    let sPreload = 0;
+
+                    if (layer.type === 'clay') {
+                        const pc = sigmaV0 * Math.max(1.0, layer.ocr || 1.0);
+                        sDesign = calcClaySettlement(H, layer.e0 || 1.2, layer.Cc || 0.4, layer.Cr || 0.08, sigmaV0, pc, totalDesignLoadKpa);
+                        sPreload = calcClaySettlement(H, layer.e0 || 1.2, layer.Cc || 0.4, layer.Cr || 0.08, sigmaV0, pc, totalPreloadLoadKpa);
+
+                        totalClayThickness += H;
+                        weightedCvSum += (layer.cv || 0.03) * H;
+                        weightedChSum += (layer.ch || 0.06) * H;
+                        clayWeightSum += H;
+                    } else {
+                        const es = Math.max(500, layer.Es || 15000);
+                        sDesign = ((totalDesignLoadKpa * H) / es) * 100;
+                        sPreload = ((totalPreloadLoadKpa * H) / es) * 100;
+                    }
+
+                    totalDesignSettlementCm += sDesign;
+                    totalPreloadSettlementCm += sPreload;
+                    runningZ = botZ;
+
+                    return {
+                        ...layer,
+                        H,
+                        topZ,
+                        botZ,
+                        sigmaV0,
+                        pc: layer.type === 'clay' ? sigmaV0 * Math.max(1.0, layer.ocr || 1.0) : null,
+                        sDesign,
+                        sPreload
+                    };
+                });
+
+                const totalGroundDepth = runningZ;
+                const avgCv = clayWeightSum > 0 ? weightedCvSum / clayWeightSum : 0.03;
+                const avgCh = clayWeightSum > 0 ? weightedChSum / clayWeightSum : 0.06;
+                const hd = Math.max(0.5, totalClayThickness / drainDir);
+
+                const cvM2Day = avgCv * 8.64;
+                const tv = (cvM2Day * effectiveTimeDays) / Math.pow(hd, 2);
+                const uv = totalClayThickness > 0 ? calcUvFromTv(tv) : 1.0;
+
+                const preloadSettledAtTarget = totalPreloadSettlementCm * uv;
+                const preloadResidualCm = Math.max(0, totalDesignSettlementCm - preloadSettledAtTarget);
+                const preloadPass = preloadResidualCm <= allowResidual;
+
+                const pbdCurrent = calcRadialConsolidation(pbdSpacing, pbdW, pbdT, pbdPattern, smearEta, avgCh, effectiveTimeDays);
+                const uvrCurrent = totalClayThickness > 0 ? (1 - (1 - uv) * (1 - pbdCurrent.ur)) : 1.0;
+                const pbdSettledAtTarget = totalPreloadSettlementCm * uvrCurrent;
+                const pbdResidualCm = Math.max(0, totalDesignSettlementCm - pbdSettledAtTarget);
+                const pbdPass = pbdResidualCm <= allowResidual;
+
+                let optimalSpacing = null;
+                for (let s = 0.7; s <= 2.501; s += 0.1) {
+                    const sp = Number(s.toFixed(1));
+                    const r = calcRadialConsolidation(sp, pbdW, pbdT, pbdPattern, smearEta, avgCh, effectiveTimeDays);
+                    const uComb = totalClayThickness > 0 ? (1 - (1 - uv) * (1 - r.ur)) : 1.0;
+                    const res = Math.max(0, totalDesignSettlementCm - totalPreloadSettlementCm * uComb);
+                    if (res <= allowResidual) {
+                        optimalSpacing = sp;
+                        break;
+                    }
                 }
-                sigmaV0 = Math.max(2.0, sigmaV0);
 
-                let sDesign = 0;
-                let sPreload = 0;
-
-                if (layer.type === 'clay') {
-                    const pc = sigmaV0 * Math.max(1.0, layer.ocr || 1.0);
-                    sDesign = calcClaySettlement(H, layer.e0 || 1.2, layer.Cc || 0.4, layer.Cr || 0.08, sigmaV0, pc, totalDesignLoadKpa);
-                    sPreload = calcClaySettlement(H, layer.e0 || 1.2, layer.Cc || 0.4, layer.Cr || 0.08, sigmaV0, pc, totalPreloadLoadKpa);
-
-                    totalClayThickness += H;
-                    weightedCvSum += (layer.cv || 0.03) * H;
-                    weightedChSum += (layer.ch || 0.06) * H;
-                    clayWeightSum += H;
-                } else {
-                    const es = Math.max(500, layer.Es || 15000);
-                    sDesign = ((totalDesignLoadKpa * H) / es) * 100;
-                    sPreload = ((totalPreloadLoadKpa * H) / es) * 100;
-                }
-
-                totalDesignSettlementCm += sDesign;
-                totalPreloadSettlementCm += sPreload;
-                runningZ = botZ;
-
-                return {
-                    ...layer,
-                    H,
-                    topZ,
-                    botZ,
-                    sigmaV0,
-                    pc: layer.type === 'clay' ? sigmaV0 * Math.max(1.0, layer.ocr || 1.0) : null,
-                    sDesign,
-                    sPreload
+                lastCalculationResult = {
+                    Hf, gammaF, Hs, Hp, gammaP, pavementLoadKpa, pavementEqHeight,
+                    totalDesignH, totalDesignLoadKpa, totalPreloadH, totalPreloadLoadKpa,
+                    targetDays, allowResidual, totalFillDays, effectiveTimeDays, gwl, drainDir,
+                    layerResults, totalGroundDepth, totalDesignSettlementCm, totalPreloadSettlementCm,
+                    totalClayThickness, avgCv, avgCh, hd, tv, uv,
+                    preloadResidualCm, preloadPass,
+                    pbdSpacing, pbdCurrent, uvrCurrent, pbdResidualCm, pbdPass,
+                    optimalSpacing, pbdW, pbdT, pbdPattern, smearEta
                 };
-            });
 
-            const totalGroundDepth = runningZ;
-            const avgCv = clayWeightSum > 0 ? weightedCvSum / clayWeightSum : 0.03;
-            const avgCh = clayWeightSum > 0 ? weightedChSum / clayWeightSum : 0.06;
-            const hd = Math.max(0.5, totalClayThickness / drainDir);
+                updateUI(lastCalculationResult, rebuildInputs);
 
-            const cvM2Day = avgCv * 8.64;
-            const tv = (cvM2Day * effectiveTimeDays) / Math.pow(hd, 2);
-            const uv = calcUvFromTv(tv);
-
-            const preloadSettledAtTarget = totalPreloadSettlementCm * uv;
-            const preloadResidualCm = Math.max(0, totalDesignSettlementCm - preloadSettledAtTarget);
-            const preloadPass = preloadResidualCm <= allowResidual;
-
-            const pbdCurrent = calcRadialConsolidation(pbdSpacing, pbdW, pbdT, pbdPattern, smearEta, avgCh, effectiveTimeDays);
-            const uvrCurrent = 1 - (1 - uv) * (1 - pbdCurrent.ur);
-            const pbdSettledAtTarget = totalPreloadSettlementCm * uvrCurrent;
-            const pbdResidualCm = Math.max(0, totalDesignSettlementCm - pbdSettledAtTarget);
-            const pbdPass = pbdResidualCm <= allowResidual;
-
-            let optimalSpacing = null;
-            for (let s = 0.7; s <= 2.501; s += 0.1) {
-                const sp = Number(s.toFixed(1));
-                const r = calcRadialConsolidation(sp, pbdW, pbdT, pbdPattern, smearEta, avgCh, effectiveTimeDays);
-                const uComb = 1 - (1 - uv) * (1 - r.ur);
-                const res = Math.max(0, totalDesignSettlementCm - totalPreloadSettlementCm * uComb);
-                if (res <= allowResidual) {
-                    optimalSpacing = sp;
-                    break;
+                if (!document.getElementById('printReportModal').classList.contains('hidden')) {
+                    renderPrintReportBody();
                 }
-            }
-
-            lastCalculationResult = {
-                Hf, gammaF, Hs, Hp, gammaP, pavementLoadKpa, pavementEqHeight,
-                totalDesignH, totalDesignLoadKpa, totalPreloadH, totalPreloadLoadKpa,
-                targetDays, allowResidual, totalFillDays, effectiveTimeDays, gwl, drainDir,
-                layerResults, totalGroundDepth, totalDesignSettlementCm, totalPreloadSettlementCm,
-                totalClayThickness, avgCv, avgCh, hd, tv, uv,
-                preloadResidualCm, preloadPass,
-                pbdSpacing, pbdCurrent, uvrCurrent, pbdResidualCm, pbdPass,
-                optimalSpacing, pbdW, pbdT, pbdPattern, smearEta
-            };
-
-            updateUI(lastCalculationResult);
-
-            // 보고서 모달이 열려 있으면 실시간 반영
-            if (!document.getElementById('printReportModal').classList.contains('hidden')) {
-                renderPrintReportBody();
+            } catch (err) {
+                console.error('Calculation error:', err);
             }
         }
 
-        function updateUI(res) {
+        function updateUI(res, rebuildInputs = true) {
             document.getElementById('kpiTotalSettlement').textContent = res.totalDesignSettlementCm.toFixed(2);
             document.getElementById('kpiConsolidationState').textContent =
                 `총 연약점성토 ${res.totalClayThickness.toFixed(1)}m | 선행재하 최종 ${res.totalPreloadSettlementCm.toFixed(2)}cm`;
@@ -1074,7 +1131,7 @@
             const preloadBadge = document.getElementById('kpiPreloadBadge');
             document.getElementById('kpiPreloadResidual').textContent = res.preloadResidualCm.toFixed(2);
             document.getElementById('kpiPreloadSub').textContent =
-                `유효 ${res.effectiveTimeDays.toFixed(0)}일 압밀도 $U_v$: ${(res.uv * 100).toFixed(1)}%`;
+                `유효 ${res.effectiveTimeDays.toFixed(0)}일 압밀도 Uv: ${(res.uv * 100).toFixed(1)}%`;
 
             if (res.preloadPass) {
                 preloadCard.className = 'bg-white p-5 rounded-xl shadow-sm border-2 border-emerald-400 print-shadow-none transition-colors';
@@ -1090,7 +1147,7 @@
             const pbdBadge = document.getElementById('kpiPbdBadge');
             document.getElementById('kpiPbdResidual').textContent = res.pbdResidualCm.toFixed(2);
             document.getElementById('kpiPbdSub').textContent =
-                `S=${res.pbdSpacing.toFixed(1)}m 적용 시 합성압밀도 $U_{vr}$: ${(res.uvrCurrent * 100).toFixed(1)}%`;
+                `S=${res.pbdSpacing.toFixed(1)}m 적용 시 합성압밀도 Uvr: ${(res.uvrCurrent * 100).toFixed(1)}%`;
 
             if (res.pbdPass) {
                 pbdCard.className = 'bg-white p-5 rounded-xl shadow-sm border-2 border-emerald-500 print-shadow-none transition-colors';
@@ -1115,8 +1172,10 @@
                 recDetail.textContent = `2.5m~0.7m 검토 범위 내 잔류침하 ${res.allowResidual.toFixed(1)}cm 초과 — 여유고 증대 또는 기간 조정 검토`;
             }
 
-            renderStageInputs();
-            renderLayerInputs();
+            if (rebuildInputs) {
+                renderStageInputs();
+                renderLayerInputs();
+            }
 
             document.getElementById('layerDetailTableBody').innerHTML = res.layerResults.map(l => `
                 <tr>
@@ -1182,7 +1241,7 @@
 
             document.getElementById('pbdSpacingTableBody').innerHTML = spacings.map(sp => {
                 const r = calcRadialConsolidation(sp, res.pbdW, res.pbdT, res.pbdPattern, res.smearEta, res.avgCh, res.effectiveTimeDays);
-                const uComb = 1 - (1 - res.uv) * (1 - r.ur);
+                const uComb = res.totalClayThickness > 0 ? (1 - (1 - res.uv) * (1 - r.ur)) : 1.0;
                 const sRes = Math.max(0, res.totalDesignSettlementCm - res.totalPreloadSettlementCm * uComb);
                 const ok = sRes <= res.allowResidual;
                 const isSelected = Math.abs(sp - res.pbdSpacing) < 0.01;
@@ -1214,11 +1273,11 @@
 
         function applyOptimalSpacing() {
             if (!lastCalculationResult || lastCalculationResult.optimalSpacing === null) {
-                showToast('현재 조건에서 0.7~2.5m 범위 내 만족 간격이 없습니다.');
+                showToast('현재 조건에서 0.7~2.5m 내 만족하는 간격이 없습니다.');
                 return;
             }
             document.getElementById('pbdSpacing').value = lastCalculationResult.optimalSpacing.toFixed(1);
-            calculateAll();
+            calculateAll(false);
             showToast(`최적 PBD 간격 S = ${lastCalculationResult.optimalSpacing.toFixed(1)}m 가 적용되었습니다.`);
         }
 
@@ -1250,11 +1309,11 @@
 
                 const tEff = Math.max(0, d + fillOffset);
                 const tvD = (res.avgCv * 8.64 * tEff) / Math.pow(res.hd, 2);
-                const uvD = calcUvFromTv(tvD);
+                const uvD = res.totalClayThickness > 0 ? calcUvFromTv(tvD) : 1.0;
                 preloadPoints.push(`${x},${toY(res.totalPreloadSettlementCm * uvD).toFixed(1)}`);
 
                 const rD = calcRadialConsolidation(res.pbdSpacing, res.pbdW, res.pbdT, res.pbdPattern, res.smearEta, res.avgCh, tEff);
-                const uvrD = 1 - (1 - uvD) * (1 - rD.ur);
+                const uvrD = res.totalClayThickness > 0 ? (1 - (1 - uvD) * (1 - rD.ur)) : 1.0;
                 pbdPoints.push(`${x},${toY(res.totalPreloadSettlementCm * uvrD).toFixed(1)}`);
             }
 
@@ -1315,12 +1374,8 @@
         function copySummaryToClipboard() {
             if (!lastCalculationResult) return;
             const txt = buildSummaryText(lastCalculationResult);
-            fallbackCopy(txt);
-        }
-
-        function fallbackCopy(text) {
             const ta = document.createElement('textarea');
-            ta.value = text;
+            ta.value = txt;
             document.body.appendChild(ta);
             ta.select();
             document.execCommand('copy');
@@ -1328,261 +1383,189 @@
             showToast('계산 요약 결과가 클립보드에 복사되었습니다.');
         }
 
-        // A4 보고서용 다층 지반 주상도 및 성토단면 SVG 도식 생성기
-        function generateSoilColumnSvg(res) {
+        // 다층 지반 주상도 SVG 도식화 생성 함수
+        function generateBoreholeProfileSvg(r) {
             const W = 680;
-            const H = 265;
-            const totalDepth = Math.max(1.0, res.totalGroundDepth);
+            const embBandH = 54;
+            const groundTopY = 74;
+            const groundH = 185;
+            const totalDepth = Math.max(1, r.totalGroundDepth);
+            const scaleY = groundH / totalDepth;
 
-            // 성토 영역 및 지반 영역 배치 좌표
-            const embTopY = 26;
-            const glY = 74;
-            const groundBottomY = 236;
-            const groundHeightPx = groundBottomY - glY;
+            const colX = 155;
+            const colW = 105;
 
-            const colX = 115;
-            const colW = 140;
+            let lastClayBotZ = 0;
+            r.layerResults.forEach(l => {
+                if (l.type === 'clay') lastClayBotZ = l.botZ;
+            });
+            const pbdBottomY = groundTopY + (lastClayBotZ > 0 ? lastClayBotZ : totalDepth) * scaleY;
 
-            const depthToY = (z) => glY + (Math.min(totalDepth, Math.max(0, z)) / totalDepth) * groundHeightPx;
+            const embTopY = 20;
+            const surH = r.Hs > 0 ? 18 : 0;
+            const mainEmbY = embTopY + surH;
+            const mainEmbH = embBandH - surH;
 
-            // 성토 사다리꼴 (계획성토 + 여유성토)
-            const hasSurcharge = res.Hs > 0;
-            const surchargePx = hasSurcharge ? 14 : 0;
-            const mainEmbTopY = embTopY + surchargePx;
-
-            let svgParts = [];
-
-            // 배경 및 외곽 박스
-            svgParts.push(`<rect x="0" y="0" width="${W}" height="${H}" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />`);
-
-            // SVG 패턴 정의 (점성토 사선, 사질토 점묘, 여유성토 해치)
-            svgParts.push(`
-                <defs>
-                    <pattern id="clayHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                        <line x1="0" y1="0" x2="0" y2="8" stroke="#60a5fa" stroke-width="1.2" stroke-opacity="0.55" />
-                    </pattern>
-                    <pattern id="sandDots" width="8" height="8" patternUnits="userSpaceOnUse">
-                        <circle cx="2" cy="2" r="0.9" fill="#d97706" fill-opacity="0.65" />
-                        <circle cx="6" cy="6" r="0.9" fill="#d97706" fill-opacity="0.65" />
-                    </pattern>
-                    <pattern id="surchargeHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-                        <line x1="0" y1="0" x2="0" y2="6" stroke="#f59e0b" stroke-width="1.2" />
-                    </pattern>
-                </defs>
-            `);
-
-            // 1. 여유성토 사다리꼴
-            if (hasSurcharge) {
-                svgParts.push(`
-                    <polygon points="${colX + 24},${embTopY} ${colX + colW - 24},${embTopY} ${colX + colW - 14},${mainEmbTopY} ${colX + 14},${mainEmbTopY}"
-                             fill="#fef3c7" stroke="#d97706" stroke-width="1" />
-                    <polygon points="${colX + 24},${embTopY} ${colX + colW - 24},${embTopY} ${colX + colW - 14},${mainEmbTopY} ${colX + 14},${mainEmbTopY}"
-                             fill="url(#surchargeHatch)" />
-                    <text x="${colX + colW / 2}" y="${embTopY + 10}" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#92400e">
-                        여유성토 Hs=${res.Hs.toFixed(1)}m
-                    </text>
-                `);
-            }
-
-            // 2. 본체 성토 사다리꼴
-            svgParts.push(`
-                <polygon points="${colX + 14},${mainEmbTopY} ${colX + colW - 14},${mainEmbTopY} ${colX + colW},${glY} ${colX},${glY}"
-                         fill="#e2e8f0" stroke="#475569" stroke-width="1.2" />
-                <text x="${colX + colW / 2}" y="${(mainEmbTopY + glY) / 2 + 3}" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e293b">
-                    계획성토 Hf=${res.Hf.toFixed(1)}m (γ=${res.gammaF.toFixed(1)})
-                </text>
-            `);
-
-            // 3. 원지반 지표선 (GL ±0.0m)
-            svgParts.push(`
-                <line x1="20" y1="${glY}" x2="345" y2="${glY}" stroke="#0f172a" stroke-width="1.5" />
-                <text x="24" y="${glY - 5}" font-size="9" font-weight="bold" fill="#0f172a">G.L ±0.00m</text>
-            `);
-
-            // 4. 다층 지층 주상도 렌더링
-            res.layerResults.forEach((layer, idx) => {
-                const yTop = depthToY(layer.topZ);
-                const yBot = depthToY(layer.botZ);
-                const hPx = Math.max(14, yBot - yTop);
-                const isClay = layer.type === 'clay';
-
-                const fillBase = isClay ? '#dbeafe' : '#fef9c3';
-                const fillPattern = isClay ? 'url(#clayHatch)' : 'url(#sandDots)';
+            let layersSvg = '';
+            r.layerResults.forEach((l) => {
+                const y1 = groundTopY + l.topZ * scaleY;
+                const hPx = Math.max(16, l.H * scaleY);
+                const isClay = l.type === 'clay';
+                const fillPattern = isClay ? 'url(#clayPattern)' : 'url(#sandPattern)';
                 const strokeCol = isClay ? '#2563eb' : '#d97706';
 
-                // 주상도 사각형
-                svgParts.push(`
-                    <rect x="${colX}" y="${yTop}" width="${colW}" height="${hPx}" fill="${fillBase}" stroke="#475569" stroke-width="1" />
-                    <rect x="${colX}" y="${yTop}" width="${colW}" height="${hPx}" fill="${fillPattern}" />
-                `);
+                layersSvg += `
+                    <rect x="${colX}" y="${y1.toFixed(1)}" width="${colW}" height="${hPx.toFixed(1)}" fill="${fillPattern}" stroke="${strokeCol}" stroke-width="1.2" />
+                    <text x="${colX - 8}" y="${(y1 + hPx).toFixed(1)}" text-anchor="end" font-size="9.5" font-family="monospace" fill="#334155">GL-${l.botZ.toFixed(1)}m</text>
+                    <line x1="${colX - 4}" y1="${(y1 + hPx).toFixed(1)}" x2="${colX}" y2="${(y1 + hPx).toFixed(1)}" stroke="#475569" stroke-width="1" />
 
-                // 좌측 심도 눈금 및 층 두께 표기
-                svgParts.push(`
-                    <line x1="${colX - 8}" y1="${yBot}" x2="${colX}" y2="${yBot}" stroke="#64748b" stroke-width="1" />
-                    <text x="${colX - 11}" y="${yBot + 3}" text-anchor="end" font-size="8.5" font-family="monospace" fill="#334155">
-                        GL-${layer.botZ.toFixed(1)}m
+                    <line x1="${colX + colW}" y1="${(y1 + hPx / 2).toFixed(1)}" x2="${colX + colW + 18}" y2="${(y1 + hPx / 2).toFixed(1)}" stroke="#64748b" stroke-width="1" />
+                    <text x="${colX + colW + 23}" y="${(y1 + hPx / 2 - 2).toFixed(1)}" font-size="10" font-weight="bold" fill="#0f172a">
+                        ${l.name} (H=${l.H.toFixed(1)}m)
                     </text>
-                    <text x="${colX - 48}" y="${yTop + hPx / 2 + 3}" text-anchor="end" font-size="8.5" font-weight="bold" fill="${strokeCol}">
-                        H=${layer.H.toFixed(1)}m
-                    </text>
-                `);
-
-                // 주상도 내부 지층 약호
-                if (hPx >= 18) {
-                    svgParts.push(`
-                        <text x="${colX + colW / 2}" y="${yTop + hPx / 2 + 3}" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">
-                            ${isClay ? 'CL/CH (점성토)' : 'SM/SP (사질토)'}
-                        </text>
-                    `);
-                }
-
-                // 우측 지층 상세 정수 Callout 박스
-                const infoX = 278;
-                const midY = yTop + hPx / 2;
-                svgParts.push(`
-                    <line x1="${colX + colW}" y1="${midY}" x2="${infoX - 4}" y2="${midY}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2" />
-                    <text x="${infoX}" y="${midY - 3}" font-size="9" font-weight="bold" fill="#0f172a">
-                        ${idx + 1}층: ${layer.name} (${layer.H.toFixed(1)}m)
-                    </text>
-                    <text x="${infoX}" y="${midY + 8}" font-size="8.2" fill="#475569">
+                    <text x="${colX + colW + 23}" y="${(y1 + hPx / 2 + 10).toFixed(1)}" font-size="9" fill="#475569">
                         ${isClay
-                            ? `γt=${layer.gammaWet}, e0=${layer.e0}, Cc=${layer.Cc}, Cv=${layer.cv}, Ch=${layer.ch} → S=${layer.sDesign.toFixed(1)}cm`
-                            : `γt=${layer.gammaWet}, Es=${layer.Es}kPa → 즉시침하 S=${layer.sDesign.toFixed(1)}cm`}
+                            ? `γt=${l.gammaWet}, e₀=${l.e0}, Cc=${l.Cc}, Cr=${l.Cr}, Cv=${l.cv}, Ch=${l.ch}`
+                            : `γt=${l.gammaWet}, Es=${l.Es.toLocaleString()} kPa (즉시침하)`}
                     </text>
-                `);
+                `;
             });
 
-            // 5. PBD 연직배수재 타설 모식선 (권장 또는 검토 간격 반영)
-            const pbdBottomZ = res.layerResults.reduce((acc, l) => (l.type === 'clay' ? l.botZ : acc), 0);
-            if (pbdBottomZ > 0 && !res.preloadPass) {
-                const yPbdEnd = depthToY(pbdBottomZ);
-                const drainXs = [colX + 25, colX + 55, colX + 85, colX + 115];
-                drainXs.forEach(dx => {
-                    svgParts.push(`
-                        <line x1="${dx}" y1="${glY}" x2="${dx}" y2="${yPbdEnd}" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="3,2" />
-                    `);
+            const gwlY = groundTopY + Math.min(totalDepth, r.gwl) * scaleY;
+            const gwlSvg = `
+                <line x1="${colX - 48}" y1="${gwlY.toFixed(1)}" x2="${colX + colW + 12}" y2="${gwlY.toFixed(1)}" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4,2" />
+                <polygon points="${colX - 36},${gwlY.toFixed(1)} ${colX - 41},${(gwlY - 7).toFixed(1)} ${colX - 31},${(gwlY - 7).toFixed(1)}" fill="#0284c7" />
+                <text x="${colX - 45}" y="${(gwlY - 2).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="bold" fill="#0369a1">G.W.L (-${r.gwl.toFixed(1)}m)</text>
+            `;
+
+            let pbdDrainsSvg = '';
+            if (lastClayBotZ > 0) {
+                [colX + 26, colX + 52, colX + 78].forEach(dx => {
+                    pbdDrainsSvg += `<line x1="${dx}" y1="${groundTopY}" x2="${dx}" y2="${pbdBottomY.toFixed(1)}" stroke="#4f46e5" stroke-width="2" stroke-dasharray="3,2" />`;
                 });
-                svgParts.push(`
-                    <rect x="${colX + 12}" y="${yPbdEnd - 12}" width="${colW - 24}" height="12" rx="2" fill="#eef2ff" stroke="#4f46e5" stroke-width="0.8" />
-                    <text x="${colX + colW / 2}" y="${yPbdEnd - 3}" text-anchor="middle" font-size="7.8" font-weight="bold" fill="#3730a3">
-                        PBD 타설심도 GL-${pbdBottomZ.toFixed(1)}m (S=${res.pbdSpacing.toFixed(1)}m)
+                pbdDrainsSvg += `
+                    <text x="${colX + colW / 2}" y="${(pbdBottomY + 13).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#3730a3">
+                        ▲ PBD 타설심도 GL-${lastClayBotZ.toFixed(1)}m (간격 S=${r.pbdSpacing.toFixed(1)}m)
                     </text>
-                `);
+                `;
             }
 
-            // 6. 지하수위 (G.W.L) 삼각형 마커
-            if (res.gwl <= totalDepth) {
-                const yGwl = depthToY(res.gwl);
-                svgParts.push(`
-                    <line x1="25" y1="${yGwl}" x2="${colX}" y2="${yGwl}" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3,2" />
-                    <polygon points="34,${yGwl - 6} 40,${yGwl - 6} 37,${yGwl}" fill="#0284c7" />
-                    <text x="43" y="${yGwl - 2}" font-size="8.2" font-weight="bold" fill="#0369a1">G.W.L -${res.gwl.toFixed(1)}m</text>
-                `);
-            }
+            return `
+                <svg viewBox="0 0 ${W} 288" class="w-full h-auto border border-slate-300 rounded bg-white">
+                    <defs>
+                        <pattern id="clayPattern" width="12" height="8" patternUnits="userSpaceOnUse">
+                            <rect width="12" height="8" fill="#eff6ff" />
+                            <line x1="2" y1="4" x2="10" y2="4" stroke="#60a5fa" stroke-width="1" />
+                        </pattern>
+                        <pattern id="sandPattern" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <rect width="10" height="10" fill="#fffbeb" />
+                            <circle cx="3" cy="3" r="0.9" fill="#d97706" />
+                            <circle cx="8" cy="7" r="0.9" fill="#d97706" />
+                        </pattern>
+                    </defs>
 
-            // 7. 하부 지지층(기반암/배수조건) 해치 표시
-            svgParts.push(`
-                <rect x="${colX}" y="${groundBottomY}" width="${colW}" height="12" fill="#cbd5e1" stroke="#475569" stroke-width="1" />
-                <text x="${colX + colW / 2}" y="${groundBottomY + 9}" text-anchor="middle" font-size="8" font-weight="bold" fill="#1e293b">
-                    ${res.drainDir === 2 ? '하부 투수층 (양면배수 조건)' : '하부 불투수 기반암 (단면배수)'}
-                </text>
-            `);
+                    ${r.Hs > 0 ? `
+                        <polygon points="${colX + 18},${embTopY} ${colX + colW - 18},${embTopY} ${colX + colW - 8},${mainEmbY} ${colX + 8},${mainEmbY}" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2" />
+                        <text x="${colX + colW + 23}" y="${embTopY + 12}" font-size="9.5" font-weight="bold" fill="#b45309">여유성토 (Surcharge) Hs = ${r.Hs.toFixed(1)}m</text>
+                    ` : ''}
 
-            return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto border border-slate-300 rounded">${svgParts.join('')}</svg>`;
+                    <polygon points="${colX + 8},${mainEmbY} ${colX + colW - 8},${mainEmbY} ${colX + colW + 14},${groundTopY} ${colX - 14},${groundTopY}" fill="#e2e8f0" stroke="#475569" stroke-width="1.3" />
+                    <text x="${colX + colW / 2}" y="${mainEmbY + mainEmbH / 2 + 4}" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">성토체</text>
+                    <text x="${colX + colW + 23}" y="${mainEmbY + mainEmbH / 2 + 4}" font-size="9.5" fill="#334155">
+                        계획성토 Hf = ${r.Hf.toFixed(1)}m (γf=${r.gammaF.toFixed(1)} kN/m³) + 포장환산 ${r.pavementEqHeight.toFixed(2)}m
+                    </text>
+
+                    <line x1="20" y1="${groundTopY}" x2="${W - 20}" y2="${groundTopY}" stroke="#0f172a" stroke-width="1.8" />
+                    <text x="${colX - 8}" y="${groundTopY - 4}" text-anchor="end" font-size="9.5" font-weight="bold" font-family="monospace" fill="#0f172a">G.L ±0.0m</text>
+
+                    ${layersSvg}
+                    ${pbdDrainsSvg}
+                    ${gwlSvg}
+                </svg>
+            `;
         }
 
         function renderPrintReportBody() {
             if (!lastCalculationResult) return;
             const r = lastCalculationResult;
-            const projectName = (document.getElementById('reportProjectName')?.value || '고속국도 제00호선 연약지반 개량공사').trim();
-            const station = (document.getElementById('reportStation')?.value || 'STA. 12+450 (성토부)').trim();
-            const designer = (document.getElementById('reportDesigner')?.value || '홍 길 동').trim();
-            const reviewerRaw = (document.getElementById('reportReviewer')?.value || '김 철 수 / 이 영 희').trim();
-            const [reviewerName, approverName] = reviewerRaw.includes('/')
-                ? reviewerRaw.split('/').map(s => s.trim())
-                : [reviewerRaw, ''];
+            const projectName = document.getElementById('reportProjectName')?.value || '도로 성토부 연약지반 개량공사';
+            const station = document.getElementById('reportStation')?.value || 'STA. 0+000';
+            const designer = document.getElementById('reportDesigner')?.value || '설계자';
+            const reviewerRaw = document.getElementById('reportReviewer')?.value || '검토자 / 승인자';
+            const [reviewerName, approverName] = reviewerRaw.split('/').map(s => s.trim());
 
             const container = document.getElementById('printReportContent');
-            const soilSvgHtml = generateSoilColumnSvg(r);
-
             container.innerHTML = `
-                <!-- 상단 표제부 및 설계자·검토자·승인자 결재란 -->
-                <div class="border-b-2 border-slate-900 pb-3 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
+                <!-- 상단 표제부 및 결재/서명란 -->
+                <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                     <div class="space-y-1">
-                        <div class="text-[11px] font-bold text-blue-700">KDS 11 30 00 / 한국도로공사 연약지반 설계기준</div>
-                        <h2 class="text-lg font-bold text-slate-900 tracking-tight">도로 성토부 연약지반 압밀침하 및 PBD 설계 계산서</h2>
-                        <div class="text-[11px] text-slate-700 pt-0.5">
-                            <span class="font-semibold">공 사 명 :</span> ${projectName} &nbsp;|&nbsp;
-                            <span class="font-semibold">검토위치 :</span> ${station} &nbsp;|&nbsp;
-                            <span class="font-semibold">작성일자 :</span> ${new Date().toLocaleDateString('ko-KR')}
+                        <div class="text-[11px] font-bold text-blue-800">KDS 11 30 00 / 한국도로공사 연약지반 설계기준</div>
+                        <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">연약지반 압밀침하 및 PBD 연직배수 설계 계산서</h2>
+                        <div class="text-[11px] text-slate-700 pt-1 space-y-0.5">
+                            <div><strong>• 공 사 명 :</strong> ${projectName}</div>
+                            <div><strong>• 검토위치 :</strong> ${station} &nbsp;|&nbsp; <strong>작성일자 :</strong> ${new Date().toLocaleDateString('ko-KR')}</div>
                         </div>
                     </div>
 
-                    <!-- 결재 및 서명란 테이블 -->
-                    <table class="border-collapse border border-slate-800 text-center text-[10px] shrink-0">
-                        <thead>
-                            <tr class="bg-slate-100 font-bold text-slate-800">
-                                <th class="border border-slate-800 px-3 py-1 w-20">설 계 자</th>
-                                <th class="border border-slate-800 px-3 py-1 w-20">검 토 자</th>
-                                <th class="border border-slate-800 px-3 py-1 w-20">승 인 자</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="border border-slate-800 h-11 align-bottom pb-1 text-slate-400">(인)</td>
-                                <td class="border border-slate-800 h-11 align-bottom pb-1 text-slate-400">(인)</td>
-                                <td class="border border-slate-800 h-11 align-bottom pb-1 text-slate-400">(인)</td>
-                            </tr>
-                            <tr class="bg-slate-50 font-semibold text-slate-800">
-                                <td class="border border-slate-800 px-1.5 py-1 truncate max-w-[85px]" title="${designer}">${designer.split(' ')[0] || '-'}</td>
-                                <td class="border border-slate-800 px-1.5 py-1 truncate max-w-[85px]" title="${reviewerName}">${reviewerName || '-'}</td>
-                                <td class="border border-slate-800 px-1.5 py-1 truncate max-w-[85px]" title="${approverName}">${approverName || '-'}</td>
-                            </tr>
-                        </tbody>
+                    <!-- 설계자 · 검토자 · 승인자 결재란 -->
+                    <table class="border-collapse border border-slate-800 text-center text-[10.5px] shrink-0">
+                        <tr>
+                            <th rowspan="3" class="border border-slate-800 bg-slate-100 px-2 py-1 font-bold w-6 leading-tight">결<br><br>재</th>
+                            <th class="border border-slate-800 bg-slate-100 px-3 py-1 font-bold w-24">설 계 자</th>
+                            <th class="border border-slate-800 bg-slate-100 px-3 py-1 font-bold w-24">검 토 자</th>
+                            <th class="border border-slate-800 bg-slate-100 px-3 py-1 font-bold w-24">승 인 자</th>
+                        </tr>
+                        <tr>
+                            <td class="border border-slate-800 h-11 align-bottom pb-1 text-slate-400 text-[9.5px]">(서명 / 인)</td>
+                            <td class="border border-slate-800 h-11 align-bottom pb-1 text-slate-400 text-[9.5px]">(서명 / 인)</td>
+                            <td class="border border-slate-800 h-11 align-bottom pb-1 text-slate-400 text-[9.5px]">(서명 / 인)</td>
+                        </tr>
+                        <tr class="bg-slate-50 font-semibold text-slate-800">
+                            <td class="border border-slate-800 px-1.5 py-1 truncate max-w-[96px]">${designer}</td>
+                            <td class="border border-slate-800 px-1.5 py-1 truncate max-w-[96px]">${reviewerName || '-'}</td>
+                            <td class="border border-slate-800 px-1.5 py-1 truncate max-w-[96px]">${approverName || '-'}</td>
+                        </tr>
                     </table>
                 </div>
 
-                <!-- 1. 다층 지반 주상도 및 성토단면 도식화 -->
+                <!-- 1. 다층 지반 주상도 및 설계 단면 도식 -->
                 <div>
-                    <h3 class="font-bold text-slate-900 mb-1.5 flex items-center justify-between">
-                        <span>1. 다층 지반 주상도 및 성토·배수 단면 개략도</span>
-                        <span class="text-[10px] font-normal text-slate-500">총 심도 GL-${r.totalGroundDepth.toFixed(1)}m / 연약점성토 합계 ${r.totalClayThickness.toFixed(1)}m</span>
-                    </h3>
-                    ${soilSvgHtml}
+                    <h3 class="font-bold text-slate-900 mb-1.5 text-xs">1. 성토 단면 및 다층 지반 주상도 도식</h3>
+                    ${generateBoreholeProfileSvg(r)}
                 </div>
 
-                <!-- 2. 하중 및 방치기간 설계 조건 -->
+                <!-- 2. 상재하중 및 방치기간 설계 조건 -->
                 <div>
-                    <h3 class="font-bold text-slate-900 mb-1.5">2. 성토 하중 및 방치기간 설계 조건</h3>
+                    <h3 class="font-bold text-slate-900 mb-1.5 text-xs">2. 상재하중 및 성토·방치기간 조건</h3>
                     <table class="w-full border-collapse border border-slate-400 text-[11px]">
                         <tr class="bg-slate-100">
                             <th class="border border-slate-400 p-1.5 text-left">계획성토고 ($H_f$)</th>
                             <th class="border border-slate-400 p-1.5 text-left">여유성토고 ($H_s$)</th>
                             <th class="border border-slate-400 p-1.5 text-left">포장환산고 ($H_{eq,p}$)</th>
-                            <th class="border border-slate-400 p-1.5 text-left">목표방치 / 유효압밀시간</th>
-                            <th class="border border-slate-400 p-1.5 text-left">허용잔류침하 ($S_{allow}$)</th>
+                            <th class="border border-slate-400 p-1.5 text-left">방치 / 유효압밀시간</th>
+                            <th class="border border-slate-400 p-1.5 text-left">허용 잔류침하</th>
                         </tr>
                         <tr>
                             <td class="border border-slate-400 p-1.5">${r.Hf.toFixed(2)} m (${r.gammaF.toFixed(1)} kN/m³)</td>
-                            <td class="border border-slate-400 p-1.5">${r.Hs.toFixed(2)} m (선행재하 ${r.totalPreloadLoadKpa.toFixed(1)} kPa)</td>
+                            <td class="border border-slate-400 p-1.5">${r.Hs.toFixed(2)} m</td>
                             <td class="border border-slate-400 p-1.5">${r.pavementEqHeight.toFixed(2)} m (${r.pavementLoadKpa.toFixed(1)} kPa)</td>
                             <td class="border border-slate-400 p-1.5">${r.targetDays}일 / ${r.effectiveTimeDays.toFixed(1)}일</td>
-                            <td class="border border-slate-400 p-1.5 font-bold text-blue-800">${r.allowResidual.toFixed(1)} cm</td>
+                            <td class="border border-slate-400 p-1.5 font-bold">${r.allowResidual.toFixed(1)} cm</td>
                         </tr>
                     </table>
                 </div>
 
-                <!-- 3. 지층별 지중응력 및 침하량 산정 결과 -->
+                <!-- 3. 지층별 침하량 산정 결과 -->
                 <div>
-                    <h3 class="font-bold text-slate-900 mb-1.5">3. 지층별 지중응력 및 침하량 산정 결과</h3>
+                    <h3 class="font-bold text-slate-900 mb-1.5 text-xs">3. 지층별 지중응력 및 침하량 산정 내역</h3>
                     <table class="w-full border-collapse border border-slate-400 text-[11px]">
                         <tr class="bg-slate-100">
                             <th class="border border-slate-400 p-1.5 text-left">지층명</th>
                             <th class="border border-slate-400 p-1.5 text-center">구분</th>
                             <th class="border border-slate-400 p-1.5 text-right">두께 (m)</th>
                             <th class="border border-slate-400 p-1.5 text-right">$\\sigma'_{v0}$ (kPa)</th>
-                            <th class="border border-slate-400 p-1.5 text-right">계획침하 $S_{design}$ (cm)</th>
-                            <th class="border border-slate-400 p-1.5 text-right">선행재하 $S_{preload}$ (cm)</th>
+                            <th class="border border-slate-400 p-1.5 text-right">계획침하 (cm)</th>
+                            <th class="border border-slate-400 p-1.5 text-right">선행재하 (cm)</th>
                         </tr>
                         ${r.layerResults.map(l => `
                             <tr>
@@ -1590,30 +1573,26 @@
                                 <td class="border border-slate-400 p-1.5 text-center">${l.type === 'clay' ? '점성토(압밀)' : '사질토(즉시)'}</td>
                                 <td class="border border-slate-400 p-1.5 text-right">${l.H.toFixed(2)}</td>
                                 <td class="border border-slate-400 p-1.5 text-right">${l.sigmaV0.toFixed(1)}</td>
-                                <td class="border border-slate-400 p-1.5 text-right font-semibold">${l.sDesign.toFixed(2)}</td>
+                                <td class="border border-slate-400 p-1.5 text-right">${l.sDesign.toFixed(2)}</td>
                                 <td class="border border-slate-400 p-1.5 text-right">${l.sPreload.toFixed(2)}</td>
                             </tr>
                         `).join('')}
                         <tr class="bg-slate-100 font-bold">
-                            <td class="border border-slate-400 p-1.5" colspan="4">합 계 (총 침하량)</td>
-                            <td class="border border-slate-400 p-1.5 text-right text-slate-900">${r.totalDesignSettlementCm.toFixed(2)} cm</td>
-                            <td class="border border-slate-400 p-1.5 text-right text-blue-800">${r.totalPreloadSettlementCm.toFixed(2)} cm</td>
+                            <td class="border border-slate-400 p-1.5" colspan="4">총 침하량 합계</td>
+                            <td class="border border-slate-400 p-1.5 text-right">${r.totalDesignSettlementCm.toFixed(2)} cm</td>
+                            <td class="border border-slate-400 p-1.5 text-right">${r.totalPreloadSettlementCm.toFixed(2)} cm</td>
                         </tr>
                     </table>
                 </div>
 
-                <!-- 4. 공법별 잔류침하 검토 및 종합 설계 의견 -->
+                <!-- 4. 공법별 잔류침하 검토 및 종합 의견 -->
                 <div>
-                    <h3 class="font-bold text-slate-900 mb-1.5">4. 공법별 잔류침하 비교 및 최종 설계 의견</h3>
-                    <div class="p-3 bg-slate-50 border border-slate-400 rounded space-y-1.5 text-[11px]">
-                        <div>• <strong>[1단계] 선행하중공법 단독 적용:</strong> 최대배수거리 $H_d=${r.hd.toFixed(2)}\\text{m}$, 연직압밀도 $U_v = ${(r.uv * 100).toFixed(1)}\\%$, 공용 후 잔류침하량 <strong>${r.preloadResidualCm.toFixed(2)} cm</strong> → <span class="font-bold ${r.preloadPass ? 'text-emerald-700' : 'text-rose-700'}">[${r.preloadPass ? '기준 만족' : '허용치 초과'}]</span></div>
-                        <div>• <strong>[2단계] PBD 연직배수공법 병행 (검토 S=${r.pbdSpacing.toFixed(1)} m):</strong> 등가직경 $d_w=${r.pbdCurrent.dw.toFixed(3)}\\text{m}$, 방사압밀도 $U_r = ${(r.pbdCurrent.ur * 100).toFixed(1)}\\%$, Carillo 합성압밀도 $U_{vr} = ${(r.uvrCurrent * 100).toFixed(1)}\\%$, 공용 후 잔류침하량 <strong>${r.pbdResidualCm.toFixed(2)} cm</strong> → <span class="font-bold ${r.pbdPass ? 'text-emerald-700' : 'text-rose-700'}">[${r.pbdPass ? '기준 만족' : '간격 축소 필요'}]</span></div>
-                        <div class="pt-1 border-t border-slate-300 text-slate-900">
-                            • <strong>최종 설계 권장안:</strong> ${r.preloadPass
-                                ? `목표 방치기간(${r.targetDays}일) 내 선행하중 단독 재하만으로 잔류침하가 허용치(${r.allowResidual.toFixed(1)}cm) 이내이므로 <strong>선행하중공법 단독 적용</strong>이 적정함.`
-                                : (r.optimalSpacing
-                                    ? `연직배수 무처리 시 잔류침하(${r.preloadResidualCm.toFixed(2)}cm)가 허용치를 초과하므로, <strong>PBD 타설간격 S = ${r.optimalSpacing.toFixed(1)} m (${r.pbdPattern === 'square' ? '정방형' : '정삼각형'} 배열) + 여유성토(${r.Hs.toFixed(1)}m) 병행 적용</strong>이 적정함.`
-                                    : `검토 간격(0.7~2.5m) 내 잔류침하(${r.allowResidual.toFixed(1)}cm) 충족이 곤란하므로, <strong>배수간격 축소(≤0.7m) 또는 방치기간·여유성토고 증대</strong> 재검토가 필요함.`)}
+                    <h3 class="font-bold text-slate-900 mb-1.5 text-xs">4. 공법별 잔류침하 검토 결과 및 설계 결론</h3>
+                    <div class="p-3 bg-slate-50 border border-slate-400 rounded space-y-1 text-[11px]">
+                        <div>• <strong>1단계 선행하중 단독:</strong> 연직압밀도 $U_v = ${(r.uv * 100).toFixed(1)}\%$, 공용 후 잔류침하 <strong>${r.preloadResidualCm.toFixed(2)} cm</strong> → <strong>${r.preloadPass ? '[기준 만족]' : '[기준 초과]'}</strong></div>
+                        <div>• <strong>2단계 PBD 적용 (S=${r.pbdSpacing.toFixed(1)} m, ${r.pbdPattern === 'square' ? '정방형' : '정삼각형'}):</strong> 방사압밀도 $U_r = ${(r.pbdCurrent.ur * 100).toFixed(1)}\%$, 합성압밀도 $U_{vr} = ${(r.uvrCurrent * 100).toFixed(1)}\%$, 잔류침하 <strong>${r.pbdResidualCm.toFixed(2)} cm</strong> → <strong>${r.pbdPass ? '[기준 만족]' : '[기준 초과]'}</strong></div>
+                        <div class="pt-1 border-t border-slate-300 font-bold text-slate-900">
+                            • 최종 설계 제안: ${r.preloadPass ? '선행하중공법(Preloading) 단독 적용 적정' : (r.optimalSpacing ? `PBD 연직배수공법 (타설간격 S = ${r.optimalSpacing.toFixed(1)} m) + 여유성토(${r.Hs.toFixed(1)} m) 병행 적용 적정` : 'PBD 간격 축소(≤0.7m) 또는 방치기간·여유성토고 추가 증대 검토 필요')}
                         </div>
                     </div>
                 </div>
@@ -1640,26 +1619,7 @@
         function downloadReportHtml() {
             renderPrintReportBody();
             const content = document.getElementById('printReportContent').innerHTML;
-            const htmlDoc = `<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <title>도로공사 연약지반 압밀침하 및 PBD 설계 계산서</title>
-    <script src="https://cdn.tailwindcss.com"><\/script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] }, svg: { fontCache: 'global' } };
-    <\/script>
-    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"><\/script>
-    <style>
-        body { font-family: 'Noto Sans KR', sans-serif; color: #0f172a; background: #fff; padding: 20px; }
-        @page { size: A4 portrait; margin: 12mm; }
-    </style>
-</head>
-<body class="max-w-4xl mx-auto space-y-5 text-xs leading-relaxed">
-    ${content}
-</body>
-</html>`;
+            const htmlDoc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>연약지반 설계 계산서</title><script src="https://cdn.tailwindcss.com"><\/script><style>body{font-family:'Noto Sans KR',sans-serif;padding:24px;color:#0f172a;font-size:12px;}@page{size:A4 portrait;margin:12mm;}</style></head><body class="max-w-4xl mx-auto space-y-5">${content}</body></html>`;
             const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1667,12 +1627,11 @@
             a.download = '연약지반_압밀침하_PBD_설계계산서.html';
             a.click();
             URL.revokeObjectURL(url);
-            showToast('인쇄용 A4 설계 계산서 HTML 파일이 다운로드되었습니다.');
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            calculateAll();
-        });
+        window.onload = function () {
+            calculateAll(true);
+        };
     </script>
 </body>
 </html>
