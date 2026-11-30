@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>도로공사 연약지반 압밀침하 및 PBD 설계 계산시트</title>
+    <title>연약지반 압밀침하 및 PBD 설계 계산시트</title>
     <!-- Tailwind CSS 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Inter 및 Noto Sans KR 폰트 -->
@@ -51,7 +51,7 @@
             <div>
                 <div class="flex items-center gap-2">
                     <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-600 text-white rounded-full">KDS 11 30 00 / EX 기준</span>
-                    <span class="text-xs text-slate-400">연약지반 설계 실무 계산시트 v2.3</span>
+                    <span class="text-xs text-slate-400">연약지반 설계 실무 계산시트 v2.4</span>
                 </div>
                 <h1 class="text-lg sm:text-xl font-bold mt-1 tracking-tight text-slate-50">
                     도로 성토부 다층연약지반 압밀침하 산정 및 PBD 연직배수 최적 설계
@@ -125,6 +125,7 @@
 
         <!-- 상단 종합 판정 대시보드 (KPI Cards) -->
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- 카드 1: 계획 최종 침하량 -->
             <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 print-shadow-none">
                 <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">계획하중 총 침하량 ($S_{total}$)</div>
                 <div class="mt-2 flex items-baseline gap-2">
@@ -134,6 +135,7 @@
                 <div id="kpiConsolidationState" class="mt-2 text-xs text-slate-500">점성토 압밀 + 사질토 즉시</div>
             </div>
 
+            <!-- 카드 2: 1단계 선행하중 단독 검토 -->
             <div id="kpiPreloadCard" class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 print-shadow-none transition-colors">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">1단계: 선행하중 단독</span>
@@ -147,6 +149,7 @@
                 <div id="kpiPreloadSub" class="mt-2 text-xs text-slate-500">목표 방치기간 내 압밀도: 0.0%</div>
             </div>
 
+            <!-- 카드 3: 2단계 PBD 연직배수 적용 검토 -->
             <div id="kpiPbdCard" class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 print-shadow-none transition-colors">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">2단계: PBD 공법 적용</span>
@@ -160,6 +163,7 @@
                 <div id="kpiPbdSub" class="mt-2 text-xs text-slate-500">설계간격 적용 시 합성압밀도: 0.0%</div>
             </div>
 
+            <!-- 카드 4: 전문가 최종 설계 권장안 -->
             <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-5 rounded-xl shadow-sm border border-slate-700">
                 <div class="text-xs font-semibold text-blue-300 uppercase tracking-wider">최적 공법 및 배수간격 제안</div>
                 <div id="kpiRecommendationTitle" class="mt-2 text-lg sm:text-xl font-bold text-white leading-snug">계산 중...</div>
@@ -167,7 +171,7 @@
             </div>
         </section>
 
-        <!-- 메인 2단 그리드 -->
+        <!-- 메인 2단 그리드: 좌측 입력 조건 / 우측 상세 계산과정 및 그래프 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
             <!-- 좌측: 설계 입력 파라미터 패널 (5 Columns) -->
@@ -186,21 +190,21 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">계획 성토고 ($H_f$)</label>
                             <div class="relative">
-                                <input type="number" id="embankmentHeight" value="5.0" step="0.1" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="embankmentHeight" value="5.0" step="0.1" oninput="calculateAll(false)" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">성토재 단위중량 ($\gamma_f$)</label>
                             <div class="relative">
-                                <input type="number" id="embankmentGamma" value="19.0" step="0.5" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="embankmentGamma" value="19.0" step="0.5" oninput="calculateAll(false)" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">kN/m³</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">여유성토고 (Surcharge, $H_s$)</label>
                             <div class="relative">
-                                <input type="number" id="surchargeHeight" value="1.0" step="0.1" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="surchargeHeight" value="1.0" step="0.1" oninput="calculateAll(false)" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
                             </div>
                         </div>
@@ -216,14 +220,14 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">도로 포장 두께 ($H_p$)</label>
                             <div class="relative">
-                                <input type="number" id="pavementThickness" value="0.65" step="0.05" oninput="onPavementCustomInput()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="pavementThickness" value="0.65" step="0.05" oninput="onPavementCustomInput()" onchange="onPavementCustomInput()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">포장 평균 단위중량 ($\gamma_p$)</label>
                             <div class="relative">
-                                <input type="number" id="pavementGamma" value="23.5" step="0.5" oninput="onPavementCustomInput()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="pavementGamma" value="23.5" step="0.5" oninput="onPavementCustomInput()" onchange="onPavementCustomInput()" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">kN/m³</span>
                             </div>
                         </div>
@@ -234,14 +238,14 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">목표 방치기간 ($t_{design}$)</label>
                             <div class="relative">
-                                <input type="number" id="targetDays" value="180" step="10" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <input type="number" id="targetDays" value="180" step="10" oninput="calculateAll(false)" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">일</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">허용 잔류침하량 ($S_{allow}$)</label>
                             <div class="relative">
-                                <input type="number" id="allowableResidual" value="10.0" step="0.5" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-lg font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <input type="number" id="allowableResidual" value="10.0" step="0.5" oninput="calculateAll(false)" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-lg font-bold text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
                                 <span class="absolute right-3 top-2 text-xs text-amber-600">cm</span>
                             </div>
                         </div>
@@ -264,7 +268,7 @@
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">표준 쌓기속도 ($v_{fill}$)</label>
                                 <div class="relative">
-                                    <input type="number" id="fillRate" value="0.05" step="0.01" min="0.01" oninput="syncStageDurationsFromRate()" class="w-full px-3 py-1.5 bg-teal-50/40 border border-teal-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                    <input type="number" id="fillRate" value="0.05" step="0.01" min="0.01" oninput="syncStageDurationsFromRate()" onchange="syncStageDurationsFromRate()" class="w-full px-3 py-1.5 bg-teal-50/40 border border-teal-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
                                     <span class="absolute right-3 top-1.5 text-xs text-slate-400">m/일</span>
                                 </div>
                             </div>
@@ -301,7 +305,7 @@
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">지하수위 심도 ($G.W.L$)</label>
                                 <div class="relative">
-                                    <input type="number" id="waterTableDepth" value="1.0" step="0.1" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="number" id="waterTableDepth" value="1.0" step="0.1" oninput="calculateAll(false)" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-blue-50/50 border border-blue-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                     <span class="absolute right-3 top-2 text-xs text-slate-400">GL-m</span>
                                 </div>
                             </div>
@@ -347,14 +351,14 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">검토 타설 간격 ($S$)</label>
                             <div class="relative">
-                                <input type="number" id="pbdSpacing" value="1.2" step="0.1" min="0.6" max="3.0" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-bold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input type="number" id="pbdSpacing" value="1.2" step="0.1" min="0.6" max="3.0" oninput="calculateAll(false)" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-bold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">m</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">교란(Smear) 저감계수 ($\eta$)</label>
                             <div class="relative">
-                                <input type="number" id="smearFactor" value="0.75" step="0.05" min="0.3" max="1.0" oninput="calculateAll(false)" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input type="number" id="smearFactor" value="0.75" step="0.05" min="0.3" max="1.0" oninput="calculateAll(false)" onchange="calculateAll(false)" class="w-full px-3 py-2 bg-indigo-50/40 border border-indigo-200 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                 <span class="absolute right-3 top-2 text-xs text-slate-400">무차원</span>
                             </div>
                         </div>
@@ -722,31 +726,27 @@
                 const prevType = layer.type;
                 layer.type = val;
 
-                // 토질 유형 변경 시 기존 기본 제목 패턴을 새 유형에 맞춰 자동 갱신
+                // 토질 유형 변경 시 기존 지층 제목을 새 유형에 맞춰 자동 갱신
                 if (prevType !== val) {
                     if (val === 'clay') {
-                        if (layer.name.includes('사질토') || layer.name.includes('SM') || layer.name.includes('SP')) {
-                            layer.name = layer.name
-                                .replace('사질토층', '점성토층')
-                                .replace('사질토', '점성토')
-                                .replace(/\(SM[^)]*\)/g, '(CL)')
-                                .replace(/\(SP[^)]*\)/g, '(CL)');
-                        }
+                        layer.name = layer.name
+                            .replace(/사질토층/g, '점성토층')
+                            .replace(/사질토/g, '점성토')
+                            .replace(/\(\s*SM[^)]*\)/gi, '(CL)')
+                            .replace(/\(\s*SP[^)]*\)/gi, '(CL)');
                         if (!layer.Cc || layer.Cc <= 0.15) layer.Cc = 0.40;
                         if (!layer.Cr || layer.Cr <= 0.03) layer.Cr = 0.08;
                         if (!layer.e0 || layer.e0 < 0.8) layer.e0 = 1.20;
                         if (!layer.cv || layer.cv >= 0.1) layer.cv = 0.032;
                         if (!layer.ch || layer.ch >= 0.2) layer.ch = 0.064;
                     } else {
-                        if (layer.name.includes('점성토') || layer.name.includes('점토') || layer.name.includes('CL') || layer.name.includes('CH')) {
-                            layer.name = layer.name
-                                .replace('점성토층', '사질토층')
-                                .replace('점토층', '사질토층')
-                                .replace('점성토', '사질토')
-                                .replace('점토', '사질토')
-                                .replace(/\(CL[^)]*\)/g, '(SM)')
-                                .replace(/\(CH[^)]*\)/g, '(SM)');
-                        }
+                        layer.name = layer.name
+                            .replace(/점성토층/g, '사질토층')
+                            .replace(/점토층/g, '사질토층')
+                            .replace(/점성토/g, '사질토')
+                            .replace(/점토/g, '사질토')
+                            .replace(/\(\s*CL[^)]*\)/gi, '(SM)')
+                            .replace(/\(\s*CH[^)]*\)/gi, '(SM)');
                         if (!layer.Es || layer.Es < 8000) layer.Es = 16000;
                     }
                 }
@@ -779,21 +779,21 @@
             container.innerHTML = embankmentStages.map((st) => `
                 <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <input type="text" value="${st.name}" oninput="updateStageField(${st.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-teal-500 focus:outline-none w-40">
+                        <input type="text" value="${st.name}" oninput="updateStageField(${st.id}, 'name', this.value)" onchange="updateStageField(${st.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-teal-500 focus:outline-none w-40">
                         ${embankmentStages.length > 1 ? `<button onclick="removeEmbankmentStage(${st.id})" class="no-print text-[11px] text-rose-600 hover:text-rose-800 font-semibold">삭제</button>` : `<span class="text-[10px] text-slate-400">최소 1단계</span>`}
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-xs">
                         <div>
                             <label class="block text-[10px] text-slate-500">단계 높이 (m)</label>
-                            <input type="number" value="${st.height}" step="0.5" min="0" oninput="updateStageField(${st.id}, 'height', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                            <input type="number" value="${st.height}" step="0.5" min="0" oninput="updateStageField(${st.id}, 'height', this.value)" onchange="updateStageField(${st.id}, 'height', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                         </div>
                         <div>
                             <label class="block text-[10px] text-slate-500">성토기간 (일)</label>
-                            <input id="stage-fill-${st.id}" type="number" value="${st.fillDays}" step="1" min="0" oninput="updateStageField(${st.id}, 'fillDays', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                            <input id="stage-fill-${st.id}" type="number" value="${st.fillDays}" step="1" min="0" oninput="updateStageField(${st.id}, 'fillDays', this.value)" onchange="updateStageField(${st.id}, 'fillDays', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                         </div>
                         <div>
                             <label class="block text-[10px] text-slate-500">방치기간 (일)</label>
-                            <input type="number" value="${st.waitDays}" step="5" min="0" oninput="updateStageField(${st.id}, 'waitDays', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                            <input type="number" value="${st.waitDays}" step="5" min="0" oninput="updateStageField(${st.id}, 'waitDays', this.value)" onchange="updateStageField(${st.id}, 'waitDays', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                         </div>
                     </div>
                 </div>
@@ -817,7 +817,7 @@
                                 <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isClay ? 'bg-blue-600 text-white' : 'bg-amber-600 text-white'}">
                                     ${isClay ? '점성토(압밀)' : '사질토(즉시)'}
                                 </span>
-                                <input type="text" value="${layer.name}" oninput="updateLayerField(${layer.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none w-36">
+                                <input type="text" id="layer-name-${layer.id}" value="${layer.name}" oninput="updateLayerField(${layer.id}, 'name', this.value)" onchange="updateLayerField(${layer.id}, 'name', this.value)" class="text-xs font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none w-36">
                                 <span id="layer-depth-${layer.id}" class="text-[11px] text-slate-500 font-mono">GL-${topZ.toFixed(1)}~${botZ.toFixed(1)}m</span>
                             </div>
                             <div class="flex items-center gap-2">
@@ -832,15 +832,15 @@
                         <div class="grid grid-cols-3 gap-2 text-xs">
                             <div>
                                 <label class="block text-[10px] text-slate-500">층 두께 H (m)</label>
-                                <input type="number" value="${layer.thickness}" step="0.5" min="0.1" oninput="updateLayerField(${layer.id}, 'thickness', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                <input type="number" value="${layer.thickness}" step="0.5" min="0.1" oninput="updateLayerField(${layer.id}, 'thickness', this.value)" onchange="updateLayerField(${layer.id}, 'thickness', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                             </div>
                             <div>
                                 <label class="block text-[10px] text-slate-500">습윤단위중량 (kN/m³)</label>
-                                <input type="number" value="${layer.gammaWet}" step="0.2" oninput="updateLayerField(${layer.id}, 'gammaWet', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                <input type="number" value="${layer.gammaWet}" step="0.2" oninput="updateLayerField(${layer.id}, 'gammaWet', this.value)" onchange="updateLayerField(${layer.id}, 'gammaWet', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                             </div>
                             <div>
                                 <label class="block text-[10px] text-slate-500">포화단위중량 (kN/m³)</label>
-                                <input type="number" value="${layer.gammaSat}" step="0.2" oninput="updateLayerField(${layer.id}, 'gammaSat', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                <input type="number" value="${layer.gammaSat}" step="0.2" oninput="updateLayerField(${layer.id}, 'gammaSat', this.value)" onchange="updateLayerField(${layer.id}, 'gammaSat', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                             </div>
                         </div>
 
@@ -848,36 +848,36 @@
                             <div class="grid grid-cols-4 gap-2 text-xs pt-1">
                                 <div>
                                     <label class="block text-[10px] text-slate-500">초기간극비 e₀</label>
-                                    <input type="number" value="${layer.e0}" step="0.05" oninput="updateLayerField(${layer.id}, 'e0', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                    <input type="number" value="${layer.e0}" step="0.05" oninput="updateLayerField(${layer.id}, 'e0', this.value)" onchange="updateLayerField(${layer.id}, 'e0', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] text-slate-500">압축지수 Cc</label>
-                                    <input type="number" value="${layer.Cc}" step="0.02" oninput="updateLayerField(${layer.id}, 'Cc', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                    <input type="number" value="${layer.Cc}" step="0.02" oninput="updateLayerField(${layer.id}, 'Cc', this.value)" onchange="updateLayerField(${layer.id}, 'Cc', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] text-slate-500">팽창지수 Cr</label>
-                                    <input type="number" value="${layer.Cr}" step="0.01" oninput="updateLayerField(${layer.id}, 'Cr', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                    <input type="number" value="${layer.Cr}" step="0.01" oninput="updateLayerField(${layer.id}, 'Cr', this.value)" onchange="updateLayerField(${layer.id}, 'Cr', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] text-slate-500">OCR</label>
-                                    <input type="number" value="${layer.ocr}" step="0.1" min="1.0" oninput="updateLayerField(${layer.id}, 'ocr', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                    <input type="number" value="${layer.ocr}" step="0.1" min="1.0" oninput="updateLayerField(${layer.id}, 'ocr', this.value)" onchange="updateLayerField(${layer.id}, 'ocr', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-2 text-xs">
                                 <div>
                                     <label class="block text-[10px] text-slate-500">연직압밀계수 Cv (cm²/s)</label>
-                                    <input type="number" value="${layer.cv}" step="0.005" oninput="updateLayerField(${layer.id}, 'cv', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                    <input type="number" value="${layer.cv}" step="0.005" oninput="updateLayerField(${layer.id}, 'cv', this.value)" onchange="updateLayerField(${layer.id}, 'cv', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] text-slate-500">수평압밀계수 Ch (cm²/s)</label>
-                                    <input type="number" value="${layer.ch}" step="0.01" oninput="updateLayerField(${layer.id}, 'ch', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                    <input type="number" value="${layer.ch}" step="0.01" oninput="updateLayerField(${layer.id}, 'ch', this.value)" onchange="updateLayerField(${layer.id}, 'ch', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                                 </div>
                             </div>
                         ` : `
                             <div class="grid grid-cols-2 gap-2 text-xs pt-1">
                                 <div>
                                     <label class="block text-[10px] text-slate-500">탄성계수 Es (kPa)</label>
-                                    <input type="number" value="${layer.Es}" step="500" min="500" oninput="updateLayerField(${layer.id}, 'Es', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
+                                    <input type="number" value="${layer.Es}" step="500" min="500" oninput="updateLayerField(${layer.id}, 'Es', this.value)" onchange="updateLayerField(${layer.id}, 'Es', this.value)" class="w-full px-2 py-1 bg-white border border-slate-300 rounded font-semibold">
                                 </div>
                                 <div class="flex items-end text-[11px] text-amber-800 pb-1">
                                     사질토층은 하중 재하 시 즉시침하($\\Delta \\sigma_v \\cdot H / E_s$)로 산정
@@ -1619,7 +1619,8 @@
         function downloadReportHtml() {
             renderPrintReportBody();
             const content = document.getElementById('printReportContent').innerHTML;
-            const htmlDoc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>연약지반 설계 계산서</title><script src="https://cdn.tailwindcss.com"><\/script><style>body{font-family:'Noto Sans KR',sans-serif;padding:24px;color:#0f172a;font-size:12px;}@page{size:A4 portrait;margin:12mm;}</style></head><body class="max-w-4xl mx-auto space-y-5">${content}</body></html>`;
+            const scriptClose = '</scr' + 'ipt>';
+            const htmlDoc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>연약지반 설계 계산서</title><script src="https://cdn.tailwindcss.com">${scriptClose}<style>body{font-family:'Noto Sans KR',sans-serif;padding:24px;color:#0f172a;font-size:12px;}@page{size:A4 portrait;margin:12mm;}</style></head><body class="max-w-4xl mx-auto space-y-5">${content}</body></html>`;
             const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1629,9 +1630,16 @@
             URL.revokeObjectURL(url);
         }
 
-        window.onload = function () {
+        function initApp() {
             calculateAll(true);
-        };
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+        window.addEventListener('load', initApp);
     </script>
 </body>
 </html>
